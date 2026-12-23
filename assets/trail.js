@@ -3,18 +3,17 @@ import { startWith, onRoute } from './site.js';
 import { createScene } from './scene.js';
 import { tearNow } from './signal.js';
 
-const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const tall = matchMedia('(min-height: 34rem)').matches;
+const motion = matchMedia('(prefers-reduced-motion: reduce)'), calm = motion.matches;
+motion.addEventListener('change', () => location.reload()); // the two layouts differ from the ground up
 const wide = matchMedia('(min-width: 62rem)');
 const NS = 'http://www.w3.org/2000/svg';
 const $ = (selector, root = document) => root.querySelector(selector);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const REACH = 0.7; // the line runs ahead to this height of the window
 
-document.documentElement.classList.add('routed');
+const has = (name) => document.documentElement.classList.contains(name); // set in the head of the page
 let scene = null;
-const canDraw = Boolean(document.createElement('canvas').getContext('2d'));
-if (!calm && tall && canDraw) { startWith(2); scene = createScene(); }
+if (has('scenic')) { startWith(2); scene = createScene(); }
 
 const svg = document.createElementNS(NS, 'svg');
 svg.id = 'trail';
@@ -47,6 +46,7 @@ function build() {
   svg.replaceChildren();
   parts = []; marks = []; branches = []; samples = []; total = 0;
   const box = (e) => { const r = e.getBoundingClientRect(); return { x: r.left + scrollX, y: r.top + scrollY, w: r.width, h: r.height, right: r.right + scrollX, end: r.bottom + scrollY }; };
+  svg.style.height = '0'; // or its old height would hold the page open
   const deep = document.documentElement.scrollHeight, across = document.documentElement.clientWidth;
   svg.setAttribute('viewBox', `0 0 ${across} ${deep}`);
   svg.style.height = `${deep}px`;
@@ -161,7 +161,7 @@ function paintTrail() {
 }
 
 // Problem first, then it tears once and holds as the fix. Both can be called back by hand.
-const fixes = [...document.querySelectorAll('.fix')].map((root) => {
+const fixes = [...document.querySelectorAll(has('routed') ? '.fix' : '.none')].map((root) => {
   const fix = { root, shown: 'problem', hand: false, buttons: {} };
   for (const [key, cls] of [['problem', '.broken'], ['fix', '.mended']]) {
     const title = $(`${cls} h4`, root), button = document.createElement('button');
@@ -170,7 +170,6 @@ const fixes = [...document.querySelectorAll('.fix')].map((root) => {
     $(`${cls} .say`, root).addEventListener('click', () => { fix.hand = true; turn(fix, key); });
     fix.buttons[key] = button;
   }
-  root.classList.add('staged');
   return fix;
 });
 function turn(fix, key, quiet = false) {
@@ -213,13 +212,16 @@ function settle() {
   seen = `${performance.now()}`;
   paintTrail();
 }
-settle();
-document.fonts.ready.then(settle);
-let across = innerWidth, deep = document.body.offsetHeight, waiting = 0;
-new ResizeObserver(() => {
-  if (across === innerWidth && Math.abs(deep - document.body.offsetHeight) < 2) return;
-  across = innerWidth; deep = document.body.offsetHeight;
-  clearTimeout(waiting); waiting = setTimeout(settle, 60);
-}).observe(document.body);
-if (scene) onRoute(() => { seen = `${performance.now()}`; clearTimeout(waiting); waiting = setTimeout(settle, 0); });
-requestAnimationFrame(frame);
+if (has('routed')) start();
+function start() {
+  settle();
+  document.fonts.ready.then(settle);
+  let across = innerWidth, deep = document.body.offsetHeight, waiting = 0;
+  new ResizeObserver(() => {
+    if (across === innerWidth && Math.abs(deep - document.body.offsetHeight) < 2) return;
+    across = innerWidth; deep = document.body.offsetHeight;
+    clearTimeout(waiting); waiting = setTimeout(settle, 60);
+  }).observe(document.body);
+  if (scene) onRoute(() => { seen = `${performance.now()}`; clearTimeout(waiting); waiting = setTimeout(settle, 0); });
+  requestAnimationFrame(frame);
+}

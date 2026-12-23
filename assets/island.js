@@ -2,7 +2,7 @@
 import terrain from './terrain.js';
 import { FLOOR, STEEP, SLIDE, WATER, BLOCKED } from './navmesh.js';
 
-const { verts, polys, kinds, start } = terrain;
+const { verts, polys, kinds } = terrain;
 const RAMP = { [FLOOR]: ['#6a5d5f', '#f1e7e4'], [STEEP]: ['#9a6238', '#e2a273'], [SLIDE]: ['#43090f', '#8e1722'], [WATER]: ['#392869', '#6a50ab'], [BLOCKED]: ['#040203', '#0e080a'] };
 const GROUND = '#080406', RED = [255, 48, 56], PALE = '#e9dedb';
 const SUN = [-0.55, -0.42, 0.72];
@@ -149,7 +149,7 @@ export function createIsland(canvas) {
       pen.globalAlpha = 1;
     }
 
-    const pin = view.at([start[0], start[1], trip.points[0].at[2]]);
+    const pin = view.at(trip.points[0].at);
     if (state.enter > 0) { pen.strokeStyle = css(RED); pen.lineWidth = 3; trace([[pin[0], -4], [pin[0], mix(-4, pin[1], state.enter)]]); pen.stroke(); }
     route(state, trip, pin);
   }

@@ -153,8 +153,5 @@ calm.addEventListener('change', update);
 document.addEventListener('visibilitychange', update);
 update();
 
-try {
-  await picture.decode();
-  draw = canvasFor(picture);
-  update();
-} catch {} // Without WebGL the portrait simply stays a picture.
+// No waiting here: trail.js imports this file and must not hang on the portrait.
+picture.decode().then(() => { draw = canvasFor(picture); update(); }).catch(() => {}); // Without WebGL the portrait simply stays a picture.

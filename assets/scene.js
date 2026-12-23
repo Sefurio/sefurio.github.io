@@ -14,7 +14,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 const ease = (t) => t * t * (3 - 2 * t);
 const HEART = [124, 78, 6];
 
-// How long each moment lasts, in screen heights, and how the island is seen during it.
+// How long each moment lasts, in screen heights (their sum plus one is --screens in style.css), and how the island is seen during it.
 const MOMENTS = [
   { name: 'intro', long: 0.8, yaw: -14, tilt: 0.63, zoom: 1 },
   { name: 'scan', long: 0.75, yaw: 4, tilt: 0.74, zoom: 1.02 },
@@ -84,9 +84,12 @@ export function createScene() {
     if (found) choose(found.poly, found.at);
   });
 
+  // Reached with the keyboard from elsewhere: go to where the buttons are shown.
+  scene.querySelector('.play').addEventListener('focusin', () => {
+    if (moment !== 'play') scrollTo({ top: figure.getBoundingClientRect().top + scrollY + LENGTH * stage.clientHeight, behavior: 'instant' });
+  });
+
   still.before(canvas);
-  scene.classList.add('live-scene');
-  scene.style.setProperty('--screens', LENGTH + 1);
   list.hidden = false;
 
   return {
