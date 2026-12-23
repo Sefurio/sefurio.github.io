@@ -10,6 +10,7 @@ const NS = 'http://www.w3.org/2000/svg';
 const $ = (selector, root = document) => root.querySelector(selector);
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const REACH = 0.7; // the line runs ahead to this height of the window
+const START = 44; // this much of it shows before anybody scrolls, so the ring is never alone
 
 const has = (name) => document.documentElement.classList.contains(name); // set in the head of the page
 let scene = null;
@@ -54,7 +55,7 @@ function build() {
 
   const add = (d) => { const path = front.appendChild(make('path', { class: 'trail', d })), long = path.getTotalLength(); parts.push({ path, from: total, long, was: -1 }); total += long; };
   const ring = (x, y, r, cls) => marks.push({ node: front.appendChild(make('circle', { class: cls, cx: x, cy: y, r })), at: total });
-  const wrap = box($('#contributions')), big = wide.matches, gutter = big ? wrap.x - Math.min(38, wrap.x / 2) : wrap.x / 2;
+  const wrap = box($('#contributions')), big = wide.matches, gutter = big ? wrap.x - Math.min(38, wrap.x / 2) : wrap.x * 0.38;
   const who = box($('.who')), stage = $('.scene').getBoundingClientRect().top + scrollY;
 
   // From the name to the first project.
@@ -75,7 +76,7 @@ function build() {
   for (const y of stops) { add(run([...first, [gutter, y]])); ring(gutter, y, big ? 9 : 6, 'stop done'); first = [[gutter, y]]; }
   add(run([...first, [gutter, mid], [button.x + 2, mid]], 20));
 
-  front.append(head);
+  front.append(...front.querySelectorAll('.open'), head); // the open rings lie on the line, not under it
   let far = 0, deepest = 0;
   for (const { path, long, from } of parts) for (let n = 0; n <= Math.ceil(long / 14); n++) {
     const on = Math.min(long, n * 14), y = path.getPointAtLength(on).y;
@@ -145,7 +146,7 @@ function frame(time) {
     }
   }
   if (!calm) {
-    const closing = clamp((scrollY - most + high * 0.5) / (high * 0.5)), want = wanted(scrollY + high * (REACH + (1 - REACH) * closing));
+    const closing = clamp((scrollY - most + high * 0.5) / (high * 0.5)), want = Math.max(START, wanted(scrollY + high * (REACH + (1 - REACH) * closing)));
     if (want !== length) { length = Math.abs(want - length) < 0.6 ? want : length + (want - length) * (1 - Math.exp(-past / 130)); paintTrail(); }
     for (const fix of fixes) {
       const box = fix.root.getBoundingClientRect();

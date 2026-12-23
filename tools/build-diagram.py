@@ -30,9 +30,9 @@ DESC = (
 STAGES = [
     ("points", "Game data parser", ["Terrain, buildings and", "water from the game"], "Rust"),
     ("mesh", "3D navmesh", ["Slopes, water, elevators", "and one-way drops"], "C++ and Rust"),
-    ("route", "Route solver", ["Annealing with a task", "and combat simulator"], "Rust"),
+    ("route", "Route solver", ["Simulated annealing with a", "task and combat simulator"], "Rust"),
     ("arrow", "In-game extension", ["Route guides and an", "arrow pointing the way"], "Lua"),
-    ("window", "Desktop app", ["Session stats from", "saved extension data"], "Tauri, Rust, Svelte"),
+    ("window", "Desktop app", ["Analysis of saved data", "from the game extension"], "Tauri, Rust, Svelte"),
 ]
 ISLAND = "50 84 1000 450"
 DRAWN = {
