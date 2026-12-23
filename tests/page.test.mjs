@@ -63,3 +63,7 @@ test('the preview images carry nothing but their origin note', () => {
     }
   }
 });
+
+test('the preview images show the portrait', () => {
+  for (const name of ['og.jpg', 'og-de.jpg']) assert.ok(readFileSync(new URL(`assets/${name}`, root)).length > 70_000, name);
+});
