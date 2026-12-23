@@ -5,6 +5,7 @@
   --ground: #0c1d22;
   --panel: #13292f;
   --line: #2a444a;
+  --edge: #5f7d83;
   --text: #eef2ea;
   --soft: #b3c5c0;
   --route: #ffc24a;
@@ -78,7 +79,7 @@ section.wrap { padding-top: var(--gap); scroll-margin-top: -2rem; }
 
 .terrain-bar { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-top: 1.5rem; }
 .terrain-bar[hidden] { display: none; }
-.terrain button { background: transparent; color: var(--text); border: 2px solid var(--line); padding: .8rem 1rem .65rem; }
+.terrain button { background: transparent; color: var(--text); border: 2px solid var(--edge); padding: .8rem 1rem .65rem; }
 .terrain button:hover { border-color: var(--route); color: var(--route); }
 .terrain button:active { background: var(--panel); }
 #readout { font-variant-numeric: tabular-nums; }
