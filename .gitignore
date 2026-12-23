@@ -1,0 +1,8 @@
+.DS_Store
+.impeccable/
+.claude/
+PRODUCT.md
+DESIGN.md
+CLAUDE.md
+AGENTS.md
+node_modules/

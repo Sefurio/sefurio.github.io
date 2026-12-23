@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sefu (@Sefurio): native tools and open-source fixes</title>
+<meta name="description" content="Sefu builds native and systems tools in Rust and Flutter and fixes real-world bugs in open-source projects. Swiftpath, oh-my-hermes contributions, and how the work gets checked.">
+<meta name="theme-color" content="#0c1d22">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://sefurio.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Sefu (@Sefurio)">
+<meta property="og:description" content="Native and systems tools in Rust and Flutter. Real-world bug fixes in open source.">
+<meta property="og:url" content="https://sefurio.github.io/">
+<meta property="og:image" content="https://sefurio.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The name Sefu next to a 3D navigation mesh with a route crossing it.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/overpass-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script type="module" src="assets/site.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top wrap">
+  <nav aria-label="Sections">
+    <a href="#swiftpath">Swiftpath</a>
+    <a href="#contributions">Contributions</a>
+    <a href="#how-i-work">How I work</a>
+  </nav>
+</header>
+
+<main id="main">
+<section class="hero wrap split" aria-labelledby="name">
+  <div class="hero-text">
+    <h1 id="name">Sefu</h1>
+    <p class="who">@Sefurio, Germany (CET/CEST)</p>
+    <p class="lead">Builder and AI-workflow power user. I work on native and systems tools in Rust and Flutter, and fix real-world bugs in the open-source tools I use every day.</p>
+    <p><a class="button" href="https://github.com/Sefurio">Sefurio on GitHub</a></p>
+  </div>
+
+  <figure class="terrain">
+    <svg id="terrain" viewBox="70 96 960 426" role="img" aria-label="A 3D navigation mesh of a small island. A route leads from a plateau down a one-way drop to a goal below the cliff.">
+      <g id="mesh"><!--mesh--><path fill="#598d79" d="M632 159L672 163L665 167Z"/><path fill="#639882" d="M665 167L672 163L688 166Z"/><path fill="#5d917d" d="M710 167L688 166L672 163L714 164L757 166Z"/><path fill="#649983" d="M413 171L458 165L438 172Z"/><path fill="#863f2d" d="M591 131L632 159L611 82Z"/><path fill="#649983" d="M384 179L367 177L413 171L438 172Z"/><path fill="#813c2b" d="M629 82L632 159L665 167Z"/><path fill="#ae583f" d="M574 85L548 139L591 131L592 83Z"/><path fill="#b55d41" d="M548 139L574 85L556 89L497 119L458 165L504 155Z"/><path fill="#588b79" d="M775 176L729 176L710 167L757 166L799 169Z"/><path fill="#538675" d="M834 177L860 189L877 204L817 189L775 176L799 169Z"/><path fill="#a9553c" d="M592 83L591 131L611 82Z"/><path fill="#994b35" d="M611 82L632 159L629 82Z"/><path fill="#c06447" d="M438 172L458 165L497 119L454 132Z"/><path fill="#8b422f" d="M646 83L629 82L665 167L688 166Z"/><path fill="#518372" d="M367 177L384 179L329 162Z"/><path fill="#639781" d="M278 173L210 198L263 188L316 182L367 177L329 162Z"/><path fill="#843e2c" d="M661 86L646 83L688 166L710 167Z"/><path fill="#4d7f6f" d="M748 190L729 176L775 176Z"/><path fill="#b05a40" d="M407 142L384 179L438 172L454 132Z"/><path fill="#699f87" d="M556 89L539 94L497 119Z"/><path fill="#793727" d="M675 91L661 86L710 167L729 176Z"/><path fill="#4b7d6e" d="M765 205L748 190L775 176Z"/><path fill="#6da38a" d="M539 94L523 100L497 119Z"/><path fill="#588b78" d="M384 179L370 155L329 162Z"/><path fill="#619580" d="M583 118L592 83L611 82L629 82Z"/><path fill="#cda146" d="M370 155L384 179L407 142Z"/><path fill="#528473" d="M817 189L781 220L765 205L775 176Z"/><path fill="#5b8e7b" d="M556 89L574 85L592 83L583 118L523 100L539 94Z"/><path fill="#6da48a" d="M497 119L523 100L508 107L454 132Z"/><path fill="#753426" d="M688 99L675 91L729 176Z"/><path fill="#6f3023" d="M701 108L688 99L729 176L748 190Z"/><path fill="#6a9f87" d="M164 213L210 198L188 224L133 233Z"/><path fill="#72a88e" d="M508 107L493 116L454 132Z"/><path fill="#72a98e" d="M210 198L278 173L232 199L188 224Z"/><path fill="#5e927d" d="M839 224L781 220L817 189Z"/><path fill="#679c85" d="M317 183L278 173L329 162Z"/><path fill="#6d2f22" d="M713 118L701 108L748 190L765 205Z"/><path fill="#639781" d="M629 82L646 83L661 86L650 117L624 146L583 118Z"/><path fill="#72a98f" d="M493 116L479 126L454 132Z"/><path fill="#508272" d="M839 224L817 189L877 204L892 219L881 235L858 249Z"/><path fill="#588b78" d="M688 99L701 108L713 118L650 117L661 86L675 91Z"/><path fill="#70a68c" d="M370 155L317 183L329 162Z"/><path fill="#4d7f6f" d="M892 219L912 231L881 235Z"/><path fill="#6a9f87" d="M407 142L454 132L467 136L415 145L370 155Z"/><path fill="#74ab90" d="M479 126L467 136L454 132Z"/><path fill="#6d2f22" d="M726 130L713 118L765 205L781 220Z"/><path fill="#6ca289" d="M267 196L232 199L278 173L317 183Z"/><path fill="#588c79" d="M508 107L523 100L583 118L548 150L509 148L493 116Z"/><path fill="#518373" d="M912 231L940 243L920 253L881 235Z"/><path fill="#538674" d="M509 148L467 136L479 126L493 116Z"/><path fill="#6d2f22" d="M738 142L726 130L781 220Z"/><path fill="#6fa58c" d="M220 236L188 224L232 199L267 196Z"/><path fill="#6d2f22" d="M738 142L781 220L782 238Z"/><path fill="#6ea48b" d="M154 255L133 233L188 224L220 236Z"/><path fill="#5c907c" d="M782 238L781 220L839 224L824 264Z"/><path fill="#6aa088" d="M467 136L458 148L415 145Z"/><path fill="#6da38a" d="M370 184L317 183L370 155L415 145L458 148L452 161Z"/><path fill="#629781" d="M583 156L548 150L583 118L624 146Z"/><path fill="#6d2f22" d="M738 142L782 238L774 256Z"/><path fill="#6da38a" d="M317 183L370 184L314 205L267 196Z"/><path fill="#699f87" d="M117 277L119 255L133 233L154 255L117 296Z"/><path fill="#538574" d="M709 167L666 153L713 118L726 130L738 142L748 156Z"/><path fill="#568976" d="M624 146L650 117L713 118L666 153L635 172Z"/><path fill="#091519" d="M748 156L738 142L774 256Z"/><path fill="#548775" d="M509 148L494 173L452 161L458 148L467 136Z"/><path fill="#508271" d="M960 284L920 253L940 243L972 256L1000 271L1013 289Z"/><path fill="#5e927d" d="M774 256L782 238L824 264L782 271Z"/><path fill="#5a8d7a" d="M824 264L839 224L858 249L848 292Z"/><path fill="#6aa088" d="M267 196L314 205L287 232L247 248L220 236Z"/><path fill="#091519" d="M756 169L748 156L774 256L782 271Z"/><path fill="#6ca289" d="M186 263L154 255L220 236L247 248Z"/><path fill="#558876" d="M897 280L858 249L881 235L920 253L960 284L936 302Z"/><path fill="#5f947f" d="M552 186L494 173L509 148L548 150L583 156L602 199Z"/><path fill="#699f87" d="M452 161L451 175L384 206L370 184Z"/><path fill="#6ca289" d="M370 184L384 206L339 218L314 205Z"/><path fill="#6ea58b" d="M186 263L114 314L117 296L154 255Z"/><path fill="#5b8f7b" d="M635 172L602 199L583 156L624 146Z"/><path fill="#518372" d="M666 153L709 167L661 198Z"/><path fill="#5e927d" d="M786 288L782 271L824 264Z"/><path fill="#091519" d="M760 184L756 169L782 271L786 288Z"/><path fill="#588c79" d="M709 167L748 156L756 169L760 184L709 207L661 198Z"/><path fill="#6ca289" d="M339 218L300 258L287 232L314 205Z"/><path fill="#588b78" d="M848 292L858 249L897 280L885 307Z"/><path fill="#669b84" d="M451 175L455 188L384 206Z"/><path fill="#588b78" d="M455 188L451 175L452 161L494 173L479 209L465 201Z"/><path fill="#5a8e7a" d="M848 292L783 305L786 288L824 264Z"/><path fill="#699e86" d="M287 232L300 258L246 278L247 248Z"/><path fill="#091519" d="M758 199L760 184L786 288L783 305Z"/><path fill="#679c85" d="M203 292L144 323L186 263L247 248Z"/><path fill="#568977" d="M885 307L897 280L936 302Z"/><path fill="#417265" d="M960 284L1013 289L1006 309L981 330L946 349L936 302Z"/><path fill="#6da38a" d="M144 323L103 330L114 314L186 263Z"/><path fill="#629681" d="M339 218L384 206L341 268L300 258Z"/><path fill="#508272" d="M661 198L634 236L617 230L602 199L635 172L666 153Z"/><path fill="#679d85" d="M455 188L465 201L400 252Z"/><path fill="#669b84" d="M203 292L247 248L246 278L227 314Z"/><path fill="#558876" d="M384 206L455 188L400 252L341 268Z"/><path fill="#629781" d="M552 186L516 216L497 214L479 209L494 173Z"/><path fill="#091519" d="M750 212L758 199L783 305L773 321Z"/><path fill="#5d917d" d="M709 207L760 184L758 199L750 212L737 224L718 232Z"/><path fill="#497a6c" d="M946 349L885 307L936 302Z"/><path fill="#588b78" d="M812 332L773 321L783 305L848 292L885 307L864 343Z"/><path fill="#be943e" d="M465 201L479 209L454 281Z"/><path fill="#5a8d7a" d="M267 334L246 278L300 258Z"/><path fill="#407064" d="M400 252L465 201L454 281Z"/><path fill="#5c907c" d="M554 218L536 217L516 216L552 186L602 199L571 219Z"/><path fill="#619680" d="M186 328L144 323L203 292L227 314Z"/><path fill="#548775" d="M300 258L341 268L311 319Z"/><path fill="#091519" d="M758 334L737 224L750 212L773 321Z"/><path fill="#b68d3a" d="M479 209L497 214L454 281Z"/><path fill="#598c79" d="M709 207L718 232L697 238L675 240L661 198Z"/><path fill="#538674" d="M586 221L571 219L602 199Z"/><path fill="#4f8171" d="M601 226L586 221L602 199Z"/><path fill="#508271" d="M617 230L601 226L602 199Z"/><path fill="#733324" d="M397 345L341 268L400 252Z"/><path fill="#568977" d="M661 198L675 240L654 240L634 236Z"/><path fill="#47776a" d="M885 307L946 349L909 366L864 343Z"/><path fill="#843e2c" d="M397 345L400 252L454 281Z"/><path fill="#091519" d="M737 344L718 232L737 224L758 334Z"/><path fill="#598d7a" d="M758 334L773 321L812 332L792 356Z"/><path fill="#091519" d="M571 219L586 221L579 348L554 218Z"/><path fill="#904531" d="M497 214L516 216L492 361L454 281Z"/><path fill="#7f3b2a" d="M516 216L536 217L527 355Z"/><path fill="#6ba188" d="M88 347L103 330L144 323L110 374L69 381L75 364Z"/><path fill="#4e8070" d="M311 319L301 381L267 334L300 258Z"/><path fill="#619680" d="M215 365L186 328L227 314Z"/><path fill="#091519" d="M600 346L586 221L601 226L617 230L619 351Z"/><path fill="#9a752d" d="M341 268L357 374L311 319Z"/><path fill="#558876" d="M812 332L864 343L792 356Z"/><path fill="#091519" d="M714 351L697 238L718 232L737 344Z"/><path fill="#619580" d="M144 323L186 328L168 353L110 374Z"/><path fill="#204c49" d="M397 345L357 374L341 268Z"/><path fill="#4f8171" d="M267 334L277 390L215 365L227 314L246 278Z"/><path fill="#5a8d7a" d="M737 344L758 334L792 356Z"/><path fill="#091519" d="M619 351L617 230L634 236L641 355Z"/><path fill="#091519" d="M586 221L600 346L579 348Z"/><path fill="#091519" d="M688 356L675 240L697 238L714 351Z"/><path fill="#763426" d="M527 355L536 217L554 218L552 359Z"/><path fill="#091519" d="M641 355L634 236L654 240L663 357Z"/><path fill="#568976" d="M186 328L215 365L168 353Z"/><path fill="#091519" d="M663 357L654 240L675 240L688 356Z"/><path fill="#6d2f22" d="M554 218L579 348L552 359Z"/><path fill="#b28a39" d="M454 281L451 368L422 361L397 345Z"/><path fill="#6d2f22" d="M516 216L527 355L492 361Z"/><path fill="#39685e" d="M357 374L328 376L311 319Z"/><path fill="#5c907c" d="M397 345L422 361L407 381Z"/><path fill="#4c7e6e" d="M357 374L397 345L384 377Z"/><path fill="#447467" d="M864 343L909 366L873 382L840 397L792 356Z"/><path fill="#36655c" d="M492 361L451 368L454 281Z"/><path fill="#5c8f7b" d="M747 373L714 351L737 344L792 356Z"/><path fill="#558876" d="M384 377L397 345L407 381Z"/><path fill="#35635b" d="M328 376L301 381L311 319Z"/><path fill="#5e927e" d="M663 357L688 356L697 376Z"/><path fill="#47776a" d="M301 381L277 390L267 334Z"/><path fill="#5e927d" d="M697 376L688 356L714 351L747 373Z"/><path fill="#508271" d="M579 348L600 346L619 351L613 378L578 413L552 359Z"/><path fill="#588b78" d="M613 378L619 351L641 355L656 390Z"/><path fill="#5d917c" d="M656 390L641 355L663 357L697 376Z"/><path fill="#619580" d="M110 374L168 353L160 384L122 404Z"/><path fill="#205173" d="M392 422L350 438L328 376L357 374L384 377Z"/><path fill="#548775" d="M215 365L277 390L260 400L199 393L160 384L168 353Z"/><path fill="#639882" d="M433 395L407 381L422 361L451 368L489 402Z"/><path fill="#619580" d="M451 368L492 361L489 402Z"/><path fill="#578a77" d="M492 361L527 355L534 389L489 402Z"/><path fill="#518372" d="M534 389L527 355L552 359L578 413Z"/><path fill="#205173" d="M308 434L251 411L260 400L277 390L301 381L328 376Z"/><path fill="#689d86" d="M74 414L70 398L69 381L110 374L122 404L80 431Z"/><path fill="#407064" d="M806 411L769 424L732 435L747 373L792 356L840 397Z"/><path fill="#205173" d="M433 395L423 417L406 428L392 422L384 377L407 381Z"/><path fill="#4a7c6d" d="M732 435L695 446L656 390L697 376L747 373Z"/><path fill="#669b84" d="M423 417L433 395L489 402Z"/><path fill="#205173" d="M350 438L327 447L308 434L328 376Z"/><path fill="#508372" d="M199 393L260 400L251 411L220 431Z"/><path fill="#5b8f7b" d="M614 427L576 455L578 413L613 378L656 390Z"/><path fill="#5a8d7a" d="M175 425L160 384L199 393L220 431Z"/><path fill="#619680" d="M122 404L160 384L175 425L132 440Z"/><path fill="#659a84" d="M471 429L406 428L423 417L489 402Z"/><path fill="#508272" d="M489 402L534 389L529 444L471 429Z"/><path fill="#205173" d="M383 438L355 445L327 447L350 438L392 422L406 428Z"/><path fill="#47786a" d="M656 390L695 446L659 459L614 427Z"/><path fill="#528473" d="M529 444L534 389L578 413L576 455Z"/><path fill="#205173" d="M276 439L259 430L251 411L308 434L327 447L299 445Z"/><path fill="#659a84" d="M122 404L132 440L97 465L86 448L80 431Z"/><path fill="#4e8070" d="M220 431L251 411L259 430L255 453Z"/><path fill="#669b84" d="M424 445L383 438L406 428L471 429Z"/><path fill="#538574" d="M259 430L276 439L255 453Z"/><path fill="#548775" d="M276 439L299 445L255 453Z"/><path fill="#46776a" d="M614 427L659 459L625 473L576 455Z"/><path fill="#598d79" d="M184 456L175 425L220 431L255 453Z"/><path fill="#518373" d="M471 429L529 444L481 458L424 445Z"/><path fill="#669b84" d="M370 467L355 445L383 438L424 445Z"/><path fill="#548775" d="M299 445L327 447L298 469L255 453Z"/><path fill="#5d917d" d="M148 491L117 480L97 465L132 440L175 425L184 456Z"/><path fill="#619580" d="M327 447L355 445L370 467L298 469Z"/><path fill="#518373" d="M527 473L481 458L529 444L576 455Z"/><path fill="#548775" d="M429 479L370 467L424 445L481 458Z"/><path fill="#4f8171" d="M234 500L189 497L148 491L184 456L255 453L276 503Z"/><path fill="#497a6c" d="M527 473L576 455L625 473L587 490L544 506L496 518Z"/><path fill="#4d7f6f" d="M298 469L316 508L276 503L255 453Z"/><path fill="#48796b" d="M496 518L429 479L481 458L527 473Z"/><path fill="#508372" d="M370 467L429 479L398 521L356 515L316 508L298 469Z"/><path fill="#467769" d="M429 479L496 518L446 523L398 521Z"/><!--/mesh--></g>
+      <g id="route"><!--route--><path class="r-case" d="M658.3 135.4L659.3 156.9L661.0 197.9L664.3 240.1"/><path class="r-walk" pathLength="1" d="M658.3 135.4L659.3 156.9L661.0 197.9L664.3 240.1"/><path class="r-drop" d="M664 240Q680 224 676 357"/><path class="r-case" d="M675.8 356.5L697.4 376.3L697.4 376.3L709.1 393.9"/><path class="r-walk" pathLength="1" d="M675.8 356.5L697.4 376.3L697.4 376.3L709.1 393.9"/><circle class="r-from" cx="658.3" cy="135.4" r="8"/><circle class="r-to" cx="709.1" cy="393.9" r="8"/><!--/route--></g>
+    </svg>
+    <div class="terrain-bar" hidden>
+      <button type="button" id="reverse">Reverse route</button>
+      <button type="button" id="next">Move goal</button>
+      <p id="readout" role="status"></p>
+    </div>
+    <figcaption>
+      <p>A small navigation mesh, with synthetic terrain and a simplified version of Swiftpath’s movement rules. The way back is rarely the way there. <span id="hint" hidden>Click the terrain or use the buttons to move the goal.</span></p>
+      <ul class="legend">
+        <li><i class="k-floor"></i>Walkable, to 45°</li>
+        <li><i class="k-steep"></i>Steep, 45–50°</li>
+        <li><i class="k-slide"></i>Downhill only, 50–70°</li>
+        <li><i class="k-block"></i>Blocked</li>
+        <li><i class="k-water"></i>Swim</li>
+      </ul>
+    </figcaption>
+  </figure>
+</section>
+
+<section id="swiftpath" class="wrap work" aria-labelledby="h-swiftpath">
+  <div class="split">
+    <div>
+      <h2 id="h-swiftpath">Swiftpath</h2>
+      <p class="meta">Open source, GPL-3.0. No longer developed, released for reuse in December 2026.</p>
+    </div>
+    <div class="prose">
+      <p>Swiftpath works out fast leveling routes for World of Warcraft: Forever 1.60.1. To know how long a walk takes, you need the real ground. So it reads the installed game client, builds its own 3D navigation mesh with Recast and Detour, and gives that mesh to a route solver written in Rust.</p>
+      <p>The routes run in a Lua addon inside the game. A Tauri desktop app reads what the addon saved and shows how a session went. I released all of it so the Polestar addon, and anyone else, can reuse the parts. Some of its data and code came from Polestar in the first place.</p>
+      <p class="links"><a href="https://github.com/Sefurio/swiftpath-opensource">Sefurio/swiftpath-opensource</a> <a href="https://github.com/Sefurio/swiftpath-opensource/blob/main/HANDOFF_FOR_POLESTAR.md">Technical handoff notes</a></p>
+    </div>
+  </div>
+
+  <figure class="arch">
+    <!--arch--><svg class="wide" viewBox="0 0 1280 639" role="img" aria-labelledby="aw-t aw-d"><title id="aw-t">Swiftpath architecture</title><desc id="aw-d">The installed game client is read by the world reader, which hands geometry to the 3D navigation mesh. The mesh is built in two passes: C++ with Recast and Detour for slopes, water and elevators, then one-way drops that Rust finds and C++ adds. The mesh feeds the pathfinder, whose walking times go to the route solver, which produces 49 leveling guides for the Lua addon. The mesh also feeds a compact travel map for routing in the game. The addon saves data that the companion app reads. Only with consent, the companion sends measurements to a telemetry receiver.</desc><defs><marker id="aw" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box src" x="1" y="196" width="196" height="128" rx="5"/><text class="t" x="19" y="228">Game client</text><text class="s" x="19" y="253">CASC and DB2 files,</text><text class="s" x="19" y="273">read-only</text><text x="19" y="308">1.60.1</text><path class="wire" d="M197 260H246" marker-end="url(#aw)"/><rect class="box " x="250" y="196" width="196" height="128" rx="5"/><text class="t" x="268" y="228">World reader</text><text class="s" x="268" y="253">Reads terrain,</text><text class="s" x="268" y="273">buildings and water</text><text x="268" y="308"><tspan class="m">wr-world</tspan>, Rust</text><path class="wire" d="M446 260H495" marker-end="url(#aw)"/><rect class="box" x="499" y="92" width="312" height="336" rx="5"/><svg class="mini" x="500" y="93" width="310" height="150" viewBox="270 108 640 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mesh"/><use href="#route"/></svg><text class="t" x="517" y="278">3D navigation mesh</text><text class="s" x="517" y="306">Pass 1: slopes, water, elevators</text><text x="517" y="326">C++, Recast and Detour</text><text class="s" x="517" y="358">Pass 2: one-way drops off ledges</text><text x="517" y="378">Rust finds them, C++ adds them</text><text class="s" x="517" y="410"><tspan class="m">.navmesh</tspan> and <tspan class="m">.wrng</tspan> per continent</text><path class="wire" d="M811 170H838V65H860" marker-end="url(#aw)"/><path class="wire" d="M811 350H860" marker-end="url(#aw)"/><rect class="box " x="864" y="1" width="186" height="128" rx="5"/><text class="t" x="882" y="33">Pathfinder</text><text class="s" x="882" y="58">Walking times and</text><text class="s" x="882" y="78">distance tables</text><text x="882" y="113"><tspan class="m">wr-nav</tspan>, Rust</text><path class="wire" d="M1050 65H1076" marker-end="url(#aw)"/><rect class="box " x="1080" y="1" width="199" height="148" rx="5"/><text class="t" x="1098" y="33">Route solver</text><text class="s" x="1098" y="58">Annealing over a quest</text><text class="s" x="1098" y="78">and combat simulator</text><text x="1098" y="113"><tspan class="m">wr-search, wr-sim</tspan></text><text x="1098" y="133">Rust</text><path class="wire" d="M1180 149V273" marker-end="url(#aw)"/><text class="s" x="1194" y="216">49 guides</text><rect class="box " x="864" y="286" width="186" height="128" rx="5"/><text class="t" x="882" y="318">Travel map</text><text class="s" x="882" y="343">Compact version for</text><text class="s" x="882" y="363">routing in the game</text><text x="882" y="398"><tspan class="m">reisekarte</tspan>, Rust</text><path class="wire" d="M1050 350H1076" marker-end="url(#aw)"/><rect class="box " x="1080" y="277" width="199" height="146" rx="5"/><text class="t" x="1098" y="309">Swiftpath addon</text><text class="s" x="1098" y="334">Guides, waypoint arrow</text><text class="s" x="1098" y="354">and routing in the game,</text><text class="s" x="1098" y="374">plus session records</text><text x="1098" y="407">Lua 5.1</text><path class="wire" d="M1180 423V506" marker-end="url(#aw)"/><text class="s" x="1194" y="470">saved data</text><rect class="box " x="1080" y="510" width="199" height="128" rx="5"/><text class="t" x="1098" y="542">Companion app</text><text class="s" x="1098" y="567">Shows how each</text><text class="s" x="1098" y="587">session went</text><text x="1098" y="622">Tauri, Rust, Svelte</text><path class="wire" d="M1080 574H815" marker-end="url(#aw)"/><text class="s" x="893" y="560">only with consent</text><rect class="box " x="499" y="510" width="312" height="128" rx="5"/><text class="t" x="517" y="542">Telemetry receiver</text><text class="s" x="517" y="567">Stores no raw IP addresses,</text><text class="s" x="517" y="587">drops duplicates</text><text x="517" y="622">Cloudflare Worker</text></svg><svg class="tall" viewBox="0 0 360 1409" role="img" aria-labelledby="at-t at-d"><title id="at-t">Swiftpath architecture</title><desc id="at-d">The installed game client is read by the world reader, which hands geometry to the 3D navigation mesh. The mesh is built in two passes: C++ with Recast and Detour for slopes, water and elevators, then one-way drops that Rust finds and C++ adds. The mesh feeds the pathfinder, whose walking times go to the route solver, which produces 49 leveling guides for the Lua addon. The mesh also feeds a compact travel map for routing in the game. The addon saves data that the companion app reads. Only with consent, the companion sends measurements to a telemetry receiver.</desc><defs><marker id="at" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path class="head" d="M0 0 10 5 0 10z"/></marker></defs><rect class="box src" x="1" y="1" width="358" height="90" rx="5"/><text class="t" x="15" y="33">Game client</text><text class="s" x="15" y="58">CASC and DB2 files, read-only, 1.60.1</text><path class="wire" d="M180 91V116" marker-end="url(#at)"/><rect class="box " x="1" y="120" width="358" height="108" rx="5"/><text class="t" x="15" y="152">World reader</text><text class="s" x="15" y="177">Reads terrain, buildings and water</text><text x="15" y="212"><tspan class="m">wr-world</tspan>, Rust</text><path class="wire" d="M180 228V253" marker-end="url(#at)"/><rect class="box" x="1" y="257" width="358" height="324" rx="5"/><svg class="mini" x="2" y="258" width="356" height="140" viewBox="180 108 788 310" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mesh"/><use href="#route"/></svg><text class="t" x="15" y="432">3D navigation mesh</text><text class="s" x="15" y="460">Pass 1: slopes, water, elevators</text><text x="15" y="480">C++, Recast and Detour</text><text class="s" x="15" y="512">Pass 2: one-way drops off ledges</text><text x="15" y="532">Rust finds them, C++ adds them</text><text class="s" x="15" y="564"><tspan class="m">.navmesh</tspan> and <tspan class="m">.wrng</tspan> per continent</text><path class="wire" d="M87 581V606" marker-end="url(#at)"/><path class="wire" d="M273 581V606" marker-end="url(#at)"/><rect class="box " x="1" y="610" width="172" height="128" rx="5"/><text class="t" x="15" y="642">Pathfinder</text><text class="s" x="15" y="667">Walking times and</text><text class="s" x="15" y="687">distance tables</text><text x="15" y="722"><tspan class="m">wr-nav</tspan>, Rust</text><rect class="box " x="187" y="610" width="172" height="148" rx="5"/><text class="t" x="201" y="642">Travel map</text><text class="s" x="201" y="667">Compact version</text><text class="s" x="201" y="687">for routing in</text><text class="s" x="201" y="707">the game</text><text x="201" y="742"><tspan class="m">reisekarte</tspan>, Rust</text><path class="wire" d="M87 738V763" marker-end="url(#at)"/><rect class="box " x="1" y="767" width="172" height="168" rx="5"/><text class="t" x="15" y="799">Route solver</text><text class="s" x="15" y="824">Annealing over a</text><text class="s" x="15" y="844">quest and combat</text><text class="s" x="15" y="864">simulator</text><text x="15" y="899"><tspan class="m">wr-search</tspan></text><text x="15" y="919"><tspan class="m">wr-sim</tspan>, Rust</text><path class="wire" d="M87 935V974" marker-end="url(#at)"/><text class="s" x="101" y="960">49 guides</text><path class="wire" d="M273 758V974" marker-end="url(#at)"/><rect class="box " x="1" y="978" width="358" height="128" rx="5"/><text class="t" x="15" y="1010">Swiftpath addon</text><text class="s" x="15" y="1035">Guides, waypoint arrow and routing</text><text class="s" x="15" y="1055">in the game, plus session records</text><text x="15" y="1090">Lua 5.1</text><path class="wire" d="M180 1106V1145" marker-end="url(#at)"/><text class="s" x="194" y="1131">saved data</text><rect class="box " x="1" y="1149" width="358" height="108" rx="5"/><text class="t" x="15" y="1181">Companion app</text><text class="s" x="15" y="1206">Shows how each session went</text><text x="15" y="1241">Tauri, Rust, Svelte</text><path class="wire" d="M180 1257V1296" marker-end="url(#at)"/><text class="s" x="194" y="1282">only with consent</text><rect class="box " x="1" y="1300" width="358" height="108" rx="5"/><text class="t" x="15" y="1332">Telemetry receiver</text><text class="s" x="15" y="1357">No raw IP addresses, no duplicates</text><text x="15" y="1392">Cloudflare Worker</text></svg><!--/arch-->
+  </figure>
+
+  <div class="split facts">
+    <h3>Measured</h3>
+    <dl>
+      <div><dt>Path length against real walks</dt><dd>A ratio of 1.0 is a perfect match. The median was <b>1.012</b> over 56 recorded segments in Durotar, and <b>1.080</b> over 149 segments in the Barrens, Mulgore, Stonetalon and Moonglade.</dd></div>
+      <div><dt>Mesh of one island</dt><dd><b>217,660</b> polygons and <b>10,069</b> one-way drop links for the Isle of Zephras.</dd></div>
+      <div><dt>Travel map for the addon</dt><dd>The Eastern Kingdoms map takes <b>2.39&nbsp;MB</b> of memory in Lua 5.1.5, with <b>7.45%</b> median error against the full mesh.</dd></div>
+    </dl>
+    <h3>Still open</h3>
+    <dl>
+      <div><dt>Fall damage</dt><dd>Uses an estimated curve. It was never calibrated against the live game.</dd></div>
+      <div><dt>Unconfirmed zones</dt><dd>The mesh covers the Eastern Kingdoms, the Alliance zones and everything above level 30, but no recorded walks confirm it there yet.</dd></div>
+    </dl>
+    <p class="source">All figures come from <a href="https://github.com/Sefurio/swiftpath-opensource/blob/main/docs/NAVMESH_STATUS.md">docs/NAVMESH_STATUS.md</a>.</p>
+  </div>
+</section>
+
+<section id="contributions" class="wrap" aria-labelledby="h-contrib">
+  <div class="split">
+    <h2 id="h-contrib">Open-source contributions</h2>
+    <div class="prose">
+      <p>I run Hermes Agent with <a href="https://github.com/rlaope/oh-my-hermes">oh-my-hermes</a> every day. When something breaks, I track it down and send the fix upstream.</p>
+      <p>These three pull requests were merged on 22 December 2026 through <a href="https://github.com/rlaope/oh-my-hermes/pull/4090">#4090</a>. The maintainer kept my commits and added one more to complete them.</p>
+    </div>
+  </div>
+
+  <div class="fixes">
+    <article class="fix">
+      <header>
+        <h3><a href="https://github.com/rlaope/oh-my-hermes/pull/4080">Turned-off skills were still recommended</a></h3>
+        <p class="data">#4080, merged<br>4 files, +509 −23</p>
+      </header>
+      <div><h4>Problem</h4><p>A skill switched off in Hermes still showed up in the per-turn hints. The model could then try to load it and get an error, wasting a call.</p></div>
+      <div><h4>Fix</h4><p>Hints, shortlists and follow-up suggestions now leave out every skill Hermes has turned off. A change to the config counts from the next turn.</p><p class="merge">At merge, my fallback config parser was removed. Hermes’ own reader decides alone.</p></div>
+    </article>
+    <article class="fix">
+      <header>
+        <h3><a href="https://github.com/rlaope/oh-my-hermes/pull/4081">An installed provider plugin went unseen</a></h3>
+        <p class="data">#4081, merged<br>7 files, +214 −13</p>
+      </header>
+      <div><h4>Problem</h4><p>The Antigravity plugin was ignored during setup. Its <code>acp://</code> address was mistaken for a local model, so sessions were cut down to a reduced toolset.</p></div>
+      <div><h4>Fix</h4><p>The plugin is detected under its real provider name and keeps the full cloud toolset. An existing login stays the default.</p><p class="merge">At merge, the maintainer added the opt-in route setting from my issue.</p></div>
+    </article>
+    <article class="fix">
+      <header>
+        <h3><a href="https://github.com/rlaope/oh-my-hermes/pull/4082">A command could change the wrong profile</a></h3>
+        <p class="data">#4082, merged<br>6 files, +383 −7</p>
+      </header>
+      <div><h4>Problem</h4><p>With two separate profiles, <code>OMH_HOME</code> was silently ignored. Cleaning up the work profile could delete skills from the personal one.</p></div>
+      <div><h4>Fix</h4><p>The command now stops and prints the exact flag to use. Updates recognize a profile that owns its skills and leave it alone.</p><p class="merge">At merge, the same protection was extended to uninstalling.</p></div>
+    </article>
+  </div>
+
+  <div class="issues">
+    <h3>Selected issues I reported</h3>
+    <table role="table">
+      <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Issue</th><th role="columnheader" scope="col">What I found or asked for</th><th role="columnheader" scope="col">Outcome</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><td role="cell"><a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">#272</a></td><td role="cell">A fresh install of <span class="keep">hermes-antigravity-acp</span> passes its own check, but the plugin cannot start. The installer creates one launcher and the plugin looks for another.</td><td role="cell">Fixed in <a href="https://github.com/rhgo1749/hermes-antigravity-acp/releases/tag/v0.13.8">v0.13.8</a></td></tr>
+        <tr role="row"><td role="cell"><a href="https://github.com/rlaope/oh-my-hermes/issues/4075">#4075</a></td><td role="cell">The installed Antigravity plugin is not recognized.</td><td role="cell">Fixed by my <a href="https://github.com/rlaope/oh-my-hermes/pull/4081">#4081</a>, completed in <a href="https://github.com/rlaope/oh-my-hermes/pull/4090">#4090</a></td></tr>
+        <tr role="row"><td role="cell"><a href="https://github.com/rlaope/oh-my-hermes/issues/4076">#4076</a></td><td role="cell">Hints ignore skills the user turned off.</td><td role="cell">Fixed by my <a href="https://github.com/rlaope/oh-my-hermes/pull/4080">#4080</a></td></tr>
+        <tr role="row"><td role="cell"><a href="https://github.com/rlaope/oh-my-hermes/issues/4077">#4077</a></td><td role="cell">Commands ignore <code>OMH_HOME</code>, and updates mix up separate profiles.</td><td role="cell">Fixed by my <a href="https://github.com/rlaope/oh-my-hermes/pull/4082">#4082</a></td></tr>
+        <tr role="row"><td role="cell"><a href="https://github.com/rlaope/oh-my-hermes/issues/4078">#4078</a></td><td role="cell">Turning off a group of skills saves no prompt space. In my measurement, the skill list was 52.1% of the system prompt.</td><td role="cell">Built by the maintainer in <a href="https://github.com/rlaope/oh-my-hermes/pull/4095">#4095</a></td></tr>
+        <tr role="row"><td role="cell"><a href="https://github.com/rlaope/oh-my-hermes/issues/4079">#4079</a></td><td role="cell">A browser view for the iPhone, and a tool bridge for sandboxed workers on macOS.</td><td role="cell" class="no">Not planned for now, outside the project’s current boundaries</td></tr>
+      </tbody>
+    </table>
+    <p class="source"><a href="https://github.com/rlaope/oh-my-hermes/pulls?q=is%3Apr+is%3Amerged+author%3ASefurio">All my merged pull requests in <span class="keep">oh-my-hermes</span></a></p>
+  </div>
+</section>
+
+<section class="wrap building" aria-labelledby="h-building">
+  <div class="split">
+    <h2 id="h-building">Currently building: Kraftkern</h2>
+    <p class="prose">An offline-first strength-training app. The core is written in Rust and connected through a C FFI, the interface is Flutter, and a 3D view shows the muscles being trained. The code is private.</p>
+  </div>
+</section>
+
+<section id="how-i-work" class="wrap" aria-labelledby="h-how">
+  <div class="split">
+    <h2 id="h-how">How I work</h2>
+    <div class="rules">
+      <div>
+        <h3>Repro first</h3>
+        <p>Before I propose a fix, I have exact steps that trigger the bug and the line that causes it. <a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">Issue #272</a> shows what that looks like.</p>
+      </div>
+      <div>
+        <h3>Positive and negative tests</h3>
+        <p>One test proves the fix works. Another proves it leaves everything else alone: in <a href="https://github.com/rlaope/oh-my-hermes/pull/4082">#4082</a>, a user’s own skills folder must never be treated as managed.</p>
+      </div>
+      <div>
+        <h3>Independent review before every pull request</h3>
+        <p>I build with AI agents, and nothing they write goes out unread. A separate review of the diff comes first, and each pull request says what was not tested.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap">
+  <p><a href="https://github.com/Sefurio">github.com/Sefurio</a></p>
+  <p>No cookies, no tracking, no ads. Set in Overpass, served from this site.</p>
+</footer>
+</body>
+</html>
