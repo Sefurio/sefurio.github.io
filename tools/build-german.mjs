@@ -29,6 +29,8 @@ const GERMAN = [
   ['>Sefurio on GitHub<', '>Sefurio auf GitHub<'],
   ['>See the work<', '>Zu den Projekten<'],
   ['Germany (CET/CEST)', 'Deutschland (MEZ/MESZ)'],
+  ['data-play="Play animation"', 'data-play="Animation starten"'],
+  ['>Pause animation<', '>Animation anhalten<'],
 
   // How I work
   ['Repro first', 'Erst reproduzieren'],
