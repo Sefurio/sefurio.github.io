@@ -24,8 +24,8 @@ const TEXT = {
     label: '3D navmesh of a small island with an active route.',
   },
   de: {
-    there: 'Hinweg: {yards} yd{drops}. {polygons} Polygone durchsucht.',
-    back: 'Rückweg: {yards} yd{drops}. {polygons} Polygone durchsucht.',
+    there: 'Hinweg: {yards} Yards{drops}. {polygons} Polygone durchsucht.',
+    back: 'Rückweg: {yards} Yards{drops}. {polygons} Polygone durchsucht.',
     drops: ['', ', 1 Sprung nach unten', ', 2 Sprünge nach unten', ', {n} Sprünge nach unten'],
     none: 'Unter diesen Regeln führt kein Weg dorthin.',
     steep: 'Hier ist es zu steil. Probier eine andere Stelle.',

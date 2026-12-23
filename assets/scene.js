@@ -85,9 +85,14 @@ export function createScene() {
   });
 
   // Reached with the keyboard from elsewhere: go to where the buttons are shown.
-  scene.querySelector('.play').addEventListener('focusin', () => {
-    if (moment !== 'play') scrollTo({ top: figure.getBoundingClientRect().top + scrollY + LENGTH * stage.clientHeight, behavior: 'instant' });
-  });
+  // Asked again until it worked, because a smooth scroll still on its way can win against the first jump.
+  const play = scene.querySelector('.play');
+  const bring = (tries) => {
+    if (moment === 'play' || !tries || !play.contains(document.activeElement)) return;
+    scrollTo({ top: figure.getBoundingClientRect().top + scrollY + LENGTH * stage.clientHeight, behavior: 'instant' });
+    setTimeout(bring, 120, tries - 1);
+  };
+  play.addEventListener('focusin', () => bring(12));
 
   still.before(canvas);
   list.hidden = false;

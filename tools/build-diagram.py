@@ -21,18 +21,18 @@ def put(name, content):
 
 TITLE = "Swiftpath pipeline"
 DESC = (
-    "The client parser reads terrain, buildings and water from the installed game client. C++ with Recast and Detour "
+    "The game data parser reads terrain, buildings and water from the installed game. C++ with Recast and Detour "
     "builds the 3D navmesh, and Rust adds one-way drops. The route solver uses walking times from the 3D navmesh, "
-    "runs simulated annealing with a quest and combat simulator, and writes leveling guides for the Swiftpath addon. "
-    "A compact travel map goes straight from the 3D navmesh to the Swiftpath addon for live in-game routing. The "
-    "desktop app reads saved addon data and shows session stats."
+    "runs simulated annealing with a task and combat simulator, and writes route guides for the in-game extension. A "
+    "compact travel map goes straight from the 3D navmesh to the in-game extension for live routing. The desktop app "
+    "reads saved extension data and shows session stats."
 )
 STAGES = [
-    ("points", "Client parser", ["Terrain, buildings and", "water from the client"], "Rust"),
+    ("points", "Game data parser", ["Terrain, buildings and", "water from the game"], "Rust"),
     ("mesh", "3D navmesh", ["Slopes, water, elevators", "and one-way drops"], "C++ and Rust"),
-    ("route", "Route solver", ["Annealing with a quest", "and combat simulator"], "Rust"),
-    ("arrow", "Swiftpath addon", ["Leveling guides and", "waypoint arrow in-game"], "Lua"),
-    ("window", "Desktop app", ["Session stats from", "saved addon data"], "Tauri, Rust, Svelte"),
+    ("route", "Route solver", ["Annealing with a task", "and combat simulator"], "Rust"),
+    ("arrow", "In-game extension", ["Route guides and an", "arrow pointing the way"], "Lua"),
+    ("window", "Desktop app", ["Session stats from", "saved extension data"], "Tauri, Rust, Svelte"),
 ]
 ISLAND = "50 84 1000 450"
 DRAWN = {

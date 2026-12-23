@@ -19,22 +19,22 @@ const GERMAN = [
   ['<a class="lang" href="de/" lang="de" hreflang="de">Deutsch</a>', '<a class="lang" href="../?en" lang="en" hreflang="en">English</a>'],
   ['>Skip to content<', '>Zum Inhalt<'],
   ['<nav aria-label="Sections"', '<nav aria-label="Abschnitte"'],
+  ['<a href="#projects">Projects</a>', '<a href="#projects">Projekte</a>'],
+  ['<section id="projects" class="wrap" aria-label="Projects">', '<section id="projects" class="wrap" aria-label="Projekte">'],
   ['<a href="#contributions">Contributions</a>', '<a href="#contributions">Beiträge</a>'],
   [' alt="Illustrated ink-style portrait of Sefu with a shaved head, black sunglasses, a tattooed neck and a black hoodie, over red technical sketch lines."', ' alt="Illustriertes Porträt von Sefu im Tuschestil mit rasiertem Kopf, schwarzer Sonnenbrille, tätowiertem Hals und schwarzem Hoodie vor roten technischen Skizzenlinien."'],
   ['<p class="role">AI engineering in whatever programming language fits the job.</p>', '<p class="role">AI Engineering in der Programmiersprache, die gebraucht wird.</p>'],
   ['<p class="lead">I build tools with AI agents and fix bugs in the open-source projects I use daily.</p>', '<p class="lead">Ich baue Tools mit KI-Agenten und behebe Bugs in Open-Source-Projekten, die ich täglich nutze.</p>'],
   ['>Sefurio on GitHub<', '>Sefurio auf GitHub<'],
-  ['<a href="#projects">Projects</a>', '<a href="#projects">Projekte</a>'],
-  ['<section id="projects" class="wrap" aria-label="Projects">', '<section id="projects" class="wrap" aria-label="Projekte">'],
   ['<a href="#projects">See the work</a>', '<a href="#projects">Zu den Projekten</a>'],
   ['Germany (CET/CEST)', 'Deutschland (MEZ/MESZ)'],
   ['data-play="Play animation"', 'data-play="Animation starten"'],
   ['>Pause animation<', '>Animation anhalten<'],
 
   // Swiftpath
-  ['>Swiftpath computes fast leveling routes for World of Warcraft: Forever 1.60.1. It reads terrain, buildings and water from the game client, builds a 3D navmesh with Recast and Detour, and searches for a fast quest order.<', '>Swiftpath berechnet schnelle Leveling-Routen für World of Warcraft: Forever 1.60.1. Die Engine liest Gelände, Gebäude und Wasser aus dem Spiel-Client, baut daraus mit Recast und Detour ein 3D-Navmesh und sucht eine schnelle Quest-Reihenfolge.<'],
-  ['>Handoff notes for Polestar<', '>Übergabe-Doku für Polestar<'],
-  ['>Open source under GPL-3.0 and no longer developed. Built partly on Polestar’s data and code, free for Polestar and everyone else to reuse.<', '>Open Source unter GPL-3.0, nicht mehr in Entwicklung. Swiftpath baut teils auf Daten und Code von Polestar auf und darf von Polestar und allen anderen frei genutzt werden.<'],
+  ['>Swiftpath computes fast routes to get a character to a higher level in World of Warcraft: Forever. It reads terrain, buildings and water from the installed game, builds a 3D navmesh (a map of every surface you can walk on) with Recast and Detour, and searches for a fast order of tasks.<', '>Swiftpath berechnet Routen, mit denen man in World of Warcraft: Forever schnell im Level steigt. Die Engine liest Gelände, Gebäude und Wasser aus dem installierten Spiel, baut mit Recast und Detour ein 3D-Navmesh (eine Karte aller begehbaren Flächen) und sucht eine schnelle Aufgaben-Reihenfolge.<'],
+  ['>Polestar project handoff notes<', '>Übergabe ans Projekt Polestar<'],
+  ['>Open source under GPL-3.0 and no longer developed. Built partly on data and code from another project, Polestar, and free for Polestar and everyone else to reuse.<', '>Open Source unter GPL-3.0, nicht mehr in Entwicklung. Swiftpath baut teils auf Daten und Code des Projekts Polestar auf und ist für Polestar und alle anderen frei nutzbar.<'],
   ['role="img" aria-label="3D navmesh of a small island, showing a route from a plateau down a one-way drop to a goal below the cliff."', 'role="img" aria-label="3D-Navmesh einer kleinen Insel mit einer Route von einem Plateau über einen Sprung nach unten zu einem Ziel unter der Klippe."'],
   ['>Reverse route<', '>Route umkehren<'],
   ['>Move goal<', '>Ziel versetzen<'],
@@ -45,46 +45,48 @@ const GERMAN = [
   ['</i>Blocked<', '</i>Gesperrt<'],
   ['</i>Swim<', '</i>Schwimmen<'],
 
+  // Stages of the scroll scene, before the diagram because the titles are the same
+  ['<li><h3>Game data parser</h3><div><p>Terrain, buildings and water from the game</p><p class="tag">Rust</p></div></li>', '<li><h3>Spieldaten-Parser</h3><div><p>Gelände, Gebäude und Wasser aus dem Spiel</p><p class="tag">Rust</p></div></li>'],
+  ['<li><h3>3D navmesh</h3><div><p>Slopes, water, elevators and one-way drops</p><p class="tag">C++ and Rust</p></div></li>', '<li><h3>3D-Navmesh</h3><div><p>Hänge, Wasser, Aufzüge und Sprünge nach unten</p><p class="tag">C++ und Rust</p></div></li>'],
+  ['<li><h3>Route solver</h3><div><p>Annealing with a task and combat simulator</p><p class="tag">Rust</p></div></li>', '<li><h3>Routen-Solver</h3><div><p>Annealing mit Aufgaben- und Kampfsimulator</p><p class="tag">Rust</p></div></li>'],
+  ['<li><h3>In-game extension</h3><div><p>Route guides and an arrow pointing the way</p><p>Compact travel map for live in-game routing</p><p class="tag">Lua</p></div></li>', '<li><h3>Spiel-Erweiterung</h3><div><p>Routen-Anleitungen und Pfeil zum nächsten Ziel</p><p>Kompakte Karte fürs Live-Routing im Spiel</p><p class="tag">Lua</p></div></li>'],
+  ['<li><h3>Desktop app</h3><div><p>Session stats from saved extension data</p><p class="tag">Tauri, Rust, Svelte</p></div></li>', '<li><h3>Desktop-App</h3><div><p>Statistiken pro Sitzung aus der Erweiterung</p><p class="tag">Tauri, Rust, Svelte</p></div></li>'],
+
   // Diagram
   ['>Swiftpath pipeline<', '>Swiftpath-Pipeline<'],
-  ['>The client parser reads terrain, buildings and water from the installed game client. C++ with Recast and Detour builds the 3D navmesh, and Rust adds one-way drops. The route solver uses walking times from the 3D navmesh, runs simulated annealing with a quest and combat simulator, and writes leveling guides for the Swiftpath addon. A compact travel map goes straight from the 3D navmesh to the Swiftpath addon for live in-game routing. The desktop app reads saved addon data and shows session stats.<', '>Der Client-Parser liest Gelände, Gebäude und Wasser aus dem installierten Spiel-Client. C++ mit Recast und Detour baut daraus das 3D-Navmesh, und Rust ergänzt Sprünge nach unten. Der Routen-Solver kombiniert Laufzeiten aus dem 3D-Navmesh mit Annealing und einem Quest- und Kampfsimulator und schreibt Leveling-Guides fürs Swiftpath-Addon. Eine kompakte Karte geht direkt vom 3D-Navmesh ans Swiftpath-Addon fürs Live-Routing im Spiel. Die Desktop-App liest die Addon-Daten und zeigt Session-Statistiken.<'],
-  ['>Client parser<', '>Client-Parser<'],
+  ['>The game data parser reads terrain, buildings and water from the installed game. C++ with Recast and Detour builds the 3D navmesh, and Rust adds one-way drops. The route solver uses walking times from the 3D navmesh, runs simulated annealing with a task and combat simulator, and writes route guides for the in-game extension. A compact travel map goes straight from the 3D navmesh to the in-game extension for live routing. The desktop app reads saved extension data and shows session stats.<', '>Der Spieldaten-Parser liest Gelände, Gebäude und Wasser aus dem installierten Spiel. C++ mit Recast und Detour baut das 3D-Navmesh, und Rust ergänzt Sprünge nach unten. Der Routen-Solver nutzt Laufzeiten des 3D-Navmesh für Simulated Annealing mit Aufgaben- und Kampfsimulator und schreibt Anleitungen für die Spiel-Erweiterung. Eine kompakte Karte geht direkt vom 3D-Navmesh zur Spiel-Erweiterung fürs Live-Routing. Die Desktop-App liest gespeicherte Daten der Spiel-Erweiterung und zeigt Statistiken pro Sitzung.<'],
+  ['>Game data parser<', '>Spieldaten-Parser<'],
   ['>Terrain, buildings and<', '>Gelände, Gebäude und<'],
-  ['>water from the client<', '>Wasser aus dem Client<'],
+  ['>water from the game<', '>Wasser aus dem Spiel<'],
   ['>3D navmesh<', '>3D-Navmesh<'],
   ['>Slopes, water, elevators<', '>Hänge, Wasser, Aufzüge<'],
   ['>and one-way drops<', '>und Sprünge nach unten<'],
   ['>C++ and Rust<', '>C++ und Rust<'],
   ['>Route solver<', '>Routen-Solver<'],
-  ['>Annealing with a quest<', '>Annealing mit Quest-<'],
+  ['>Annealing with a task<', '>Annealing mit Aufgaben-<'],
   ['>and combat simulator<', '>und Kampfsimulator<'],
-  ['>Swiftpath addon<', '>Swiftpath-Addon<'],
-  ['>Leveling guides and<', '>Leveling-Guides und<'],
-  ['>waypoint arrow in-game<', '>Waypoint-Pfeil im Spiel<'],
+  ['>In-game extension<', '>Spiel-Erweiterung<'],
+  ['>Route guides and an<', '>Routen-Anleitungen und<'],
+  ['>arrow pointing the way<', '>Pfeil zum nächsten Ziel<'],
   ['>Desktop app<', '>Desktop-App<'],
-  ['>Session stats from<', '>Session-Statistiken aus<'],
-  ['>saved addon data<', '>den Addon-Daten<'],
-  ['>Terrain, buildings and water from the client<', '>Gelände, Gebäude und Wasser aus dem Client<'],
-  ['>Slopes, water, elevators and one-way drops<', '>Hänge, Wasser, Aufzüge und Sprünge nach unten<'],
-  ['>Annealing with a quest and combat simulator<', '>Annealing mit Quest- und Kampfsimulator<'],
-  ['>Leveling guides and waypoint arrow in-game<', '>Leveling-Guides und Waypoint-Pfeil im Spiel<'],
-  ['>Session stats from saved addon data<', '>Session-Statistiken aus den Addon-Daten<'],
+  ['>Session stats from<', '>Statistiken pro Sitzung<'],
+  ['>saved extension data<', '>aus der Erweiterung<'],
   ['>Compact travel map for live in-game routing<', '>Kompakte Karte fürs Live-Routing im Spiel<'],
-  ['<p class="checked">Compared against live in-game walk traces, where 1.0 means the same length, navmesh paths have a median length ratio of <b>1.012</b> in Durotar and <b>1.080</b> across five more areas. <a', '<p class="checked">Verglichen mit live im Spiel aufgezeichneten Traces (1,0 heißt gleich lang) liegt das Längenverhältnis im Median bei <b>1,012</b> in Durotar und <b>1,080</b> über fünf weitere Gebiete. <a'],
-  ['>Measurements and unvalidated areas<', '>Messwerte und ungeprüfte Gebiete<'],
+  ['<p class="checked">Compared with routes walked in the live game, navmesh paths differ in length by a median of about <b>1.2%</b> in one starting region (56 stretches) and about <b>8%</b> across five more regions (149 stretches). <a', '<p class="checked">Verglichen mit live im Spiel gelaufenen Routen liegt die Längenabweichung der Navmesh-Wege im Median bei etwa <b>1,2 %</b> in einem Startgebiet (56 Strecken) und etwa <b>8 %</b> in fünf weiteren Gebieten (149 Strecken). <a'],
+  ['>Measurements and unchecked regions<', '>Messwerte und ungeprüfte Gebiete<'],
 
   // Contributions
   ['>Open-source contributions<', '>Open-Source-Beiträge<'],
-  ['<p>I use Hermes Agent with <a href="https://github.com/rlaope/oh-my-hermes">oh-my-hermes</a> every day, and when something breaks I report it or send a fix. The three fixes below were merged through <a href="https://github.com/rlaope/oh-my-hermes/pull/4090">#4090</a>, where the maintainer bundled them and added one more commit to complete them.</p>', '<p>Ich nutze Hermes Agent mit <a href="https://github.com/rlaope/oh-my-hermes">oh-my-hermes</a> täglich. Geht etwas kaputt, melde ich es oder schicke direkt einen Fix. Die drei Fixes unten wurden über <a href="https://github.com/rlaope/oh-my-hermes/pull/4090">#4090</a> gemergt, zusammen mit einem eigenen Commit des Maintainers, der sie vervollständigt.</p>'],
+  ['<p>While working with <a href="https://github.com/rlaope/oh-my-hermes">an open source extension for an AI agent</a>, I reported or fixed bugs. The three fixes were merged through <a href="https://github.com/rlaope/oh-my-hermes/pull/4090">#4090</a>, where the maintainer bundled them and added one more commit to complete them.</p>', '<p>Bei der Arbeit mit <a href="https://github.com/rlaope/oh-my-hermes">einer Open-Source-Erweiterung für einen KI-Agenten</a> habe ich Fehler gemeldet oder behoben. Der Maintainer bündelte und mergte die drei Fixes in <a href="https://github.com/rlaope/oh-my-hermes/pull/4090">#4090</a> und vervollständigte sie mit einem Commit.</p>'],
   [', merged<br>from issue <a', ', gemergt<br>aus Issue <a'],
-  ['>Disabled skills were still recommended<', '>Deaktivierte Skills wurden weiter empfohlen<'],
-  ['>Skills disabled in Hermes still appeared in the prompt hints.<', '>In Hermes deaktivierte Skills tauchten weiter in den Prompt-Hinweisen auf.<'],
-  ['>Hints now skip every skill that is disabled in Hermes.<', '>Die Hinweise lassen jetzt alle in Hermes deaktivierten Skills weg.<'],
-  ['>Installed provider plugin went unrecognized<', '>Installiertes Provider-Plugin blieb unerkannt<'],
-  ['>The Antigravity plugin was treated as a local model with a reduced toolset.<', '>Das Antigravity-Plugin wurde als lokales Modell behandelt und bekam weniger Tools.<'],
+  ['>Disabled agent skills were still recommended<', '>Deaktivierte Skills wurden trotzdem empfohlen<'],
+  ['>Hints added to the prompt still suggested skills that were disabled in the agent.<', '>Hinweise im Prompt schlugen weiterhin Skills vor, die im Agenten deaktiviert waren.<'],
+  ['>Hints now skip every skill that is disabled in the agent.<', '>Die Hinweise lassen jetzt alle im Agenten deaktivierten Skills weg.<'],
+  ['>Installed AI provider plugin went unrecognized<', '>Installiertes KI-Provider-Plugin blieb unerkannt<'],
+  ['>A provider plugin for cloud models was treated as a local model with a reduced toolset.<', '>Ein Plugin für Cloud-Modelle wurde als lokales Modell behandelt und bekam weniger Tools.<'],
   ['>It is recognized by its real provider name and keeps the full cloud toolset.<', '>Es wird an seinem echten Provider-Namen erkannt und behält alle Cloud-Tools.<'],
   ['>Cleanup command could hit the wrong profile<', '>Cleanup konnte im falschen Profil löschen<'],
-  ['>Running cleanup on one profile could delete skills from another.<', '>Ein Cleanup für ein Profil konnte Skills aus einem anderen löschen.<'],
+  ['>Running cleanup on one profile could delete skills from another.<', '>Der Cleanup-Befehl für ein Profil konnte Skills aus einem anderen löschen.<'],
   ['>The command refuses before touching anything and prints the exact flag to pass.<', '>Der Befehl bricht vor jeder Änderung ab und gibt genau das nötige Flag aus.<'],
   ['>Show change<', '>Änderung zeigen<'],
   ['aria-label="Excerpt from src/', 'aria-label="Auszug aus src/'],
@@ -111,18 +113,18 @@ const GERMAN = [
   [`<div class="split also">
     <h3>Also reported</h3>
     <ul>
-      <li><a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">A startup bug in the provider plugin after a fresh install</a> was fixed in v0.13.8.</li>
+      <li><a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">A startup bug in an AI provider plugin after a fresh install</a> was fixed in v0.13.8.</li>
       <li><a href="https://github.com/rlaope/oh-my-hermes/issues/4078">Skill groups that saved no prompt space</a> were addressed by the maintainer in <a href="https://github.com/rlaope/oh-my-hermes/pull/4095">#4095</a>.</li>
     </ul>
   </div>`, `<div class="split also">
     <h3>Außerdem gemeldet</h3>
     <ul>
-      <li><a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">Ein Startfehler im Provider-Plugin nach frischer Installation</a> wurde in v0.13.8 behoben.</li>
+      <li><a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">Ein Startfehler in einem KI-Provider-Plugin nach frischer Installation</a> wurde in v0.13.8 behoben.</li>
       <li><a href="https://github.com/rlaope/oh-my-hermes/issues/4078">Skill-Gruppen, die keinen Platz im Prompt sparten</a>, hat der Maintainer in <a href="https://github.com/rlaope/oh-my-hermes/pull/4095">#4095</a> angepasst.</li>
     </ul>
   </div>`],
   ['>In progress: Kraftkern<', '>In Arbeit: Kraftkern<'],
-  ['<p class="prose">Kraftkern is an offline-first strength-training app with a Rust core, a Flutter UI and a 3D view of the muscles being trained. The code is private.</p>', '<p class="prose">Kraftkern ist eine Offline-first-App fürs Krafttraining mit Rust-Kern, Flutter-UI und einer 3D-Ansicht der trainierten Muskeln. Der Code ist privat.</p>'],
+  ['<p class="prose">Kraftkern is a strength-training app that works offline and shows the muscles you train in 3D. It uses a Rust core and a Flutter interface. The code is private.</p>', '<p class="prose">Kraftkern ist eine App fürs Krafttraining mit Rust-Kern und Flutter-Oberfläche. Sie läuft offline und zeigt die trainierten Muskeln in 3D. Der Code ist privat.</p>'],
   ['>More on GitHub<', '>Mehr auf GitHub<'],
   ['<p class="small">No cookies, no tracking, no ads.</p>', '<p class="small">Keine Cookies, kein Tracking, keine Werbung.</p>'],
 ];
