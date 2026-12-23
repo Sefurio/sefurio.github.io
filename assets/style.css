@@ -170,7 +170,8 @@ pre .add { color: var(--text); background: rgb(255 48 56 / .13); }
 pre .add::before { content: "+"; color: var(--route); }
 pre .del { opacity: .75; }
 pre .del::before { content: "−"; color: var(--route); }
-.also { margin-top: 2.5rem; max-width: 52rem; color: var(--soft); }
+.also { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.also ul { list-style: none; display: grid; gap: .75rem; max-width: 40rem; color: var(--soft); }
 .also a { color: var(--text); }
 .also a:hover { color: var(--route); }
 
@@ -213,6 +214,7 @@ footer.wrap { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(2.5rem, 5
   .terrain { margin-inline: -1rem; }
   .terrain-bar, figcaption { margin-inline: 1rem; }
   #readout { width: 100%; }
+  .keep { white-space: normal; overflow-wrap: anywhere; }
 }
 
 @media (min-width: 62rem) {
@@ -241,7 +243,14 @@ footer.wrap { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(2.5rem, 5
   .arch .tall { display: none; }
 }
 
+/* The menu stays on one line on every phone, also next to a scrollbar. */
+@media (max-width: 26rem) {
+  .top nav { flex-wrap: nowrap; gap: clamp(.4rem, 2.4vw, .8rem); font-size: clamp(.8125rem, 3.7vw, .9375rem); }
+  .top a { white-space: nowrap; }
+}
+
 @media (max-width: 22.5rem) {
+  .top nav { margin-right: -1rem; }
   .portrait { margin-top: 5.5rem; }
   .arch, .fixes { margin-inline: -1rem; }
   .fix { --pad: 1rem; }
