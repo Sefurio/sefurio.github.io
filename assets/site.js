@@ -22,6 +22,7 @@ const TEXT = {
     none: 'No route possible under these rules.',
     steep: 'That spot is too steep. Try another one.',
     label: '3D navmesh of a small island with an active route.',
+    window: { title: 'Height profile (demo)', height: 'Height', distance: 'Distance' },
   },
   de: {
     there: 'Hinweg: {yards} Yards{drops}. {polygons} Polygone durchsucht.',
@@ -30,8 +31,10 @@ const TEXT = {
     none: 'Unter diesen Regeln führt kein Weg dorthin.',
     steep: 'Hier ist es zu steil. Probier eine andere Stelle.',
     label: '3D-Navmesh einer kleinen Insel mit aktiver Route.',
+    window: { title: 'Höhenprofil (Demo)', height: 'Höhe', distance: 'Strecke' },
   },
 }[document.documentElement.lang];
+export const windowWords = TEXT.window;
 
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const SWEEP = 750;

@@ -49,7 +49,7 @@ export function measure(route) {
   return { points, far, top, searched: route.searched };
 }
 
-export function createIsland(canvas) {
+export function createIsland(canvas, words) {
   const pen = canvas.getContext('2d');
   let wide = 0, high = 0, dpr = 1, view = null, tiles = [];
 
@@ -159,12 +159,15 @@ export function createIsland(canvas) {
     const left = wide * (wide > 900 ? 0.42 : 0.15), right = wide * (wide > 900 ? 0.94 : 0.9), base = high * (wide > 900 ? 0.68 : 0.62), up = Math.min(high * 0.011, wide * 0.0085);
     const place = ({ at, far }) => { const a = view.at(at); return unroll ? [mix(a[0], mix(left, right, far / trip.far), unroll), mix(a[1], base - at[2] * up, unroll)] : a; };
     if (unroll > 0) {
-      const x = left - wide * 0.035, y = base - 34 * up - 62, w = right - left + wide * 0.07, h = base + 66 - y;
+      const x = left - wide * 0.035, y = base - 34 * up - 84, w = right - left + wide * 0.07, h = base + 66 - y;
       pen.globalAlpha = unroll; pen.beginPath(); pen.roundRect(x, y, w, h, 8); pen.fillStyle = 'rgb(22 14 17 / .88)'; pen.fill(); pen.strokeStyle = '#8f767e'; pen.lineWidth = 1.5; pen.stroke();
       trace([[x, y + 32], [x + w, y + 32]]); pen.stroke();
       for (let n = 0; n < 3; n++) dot([x + 20 + n * 16, y + 16], 4, null, '#8f767e', 1.5);
-      pen.strokeStyle = '#8f767e'; pen.fillStyle = '#c8b8ba'; pen.lineWidth = 1; pen.font = '400 15px Overpass, sans-serif'; pen.textAlign = 'center';
-      for (let yd = 0; yd <= trip.far; yd += 25) { const x = mix(left, right, yd / trip.far); pen.globalAlpha = unroll * 0.5; trace([[x, base + 10], [x, base + 18]]); pen.stroke(); if (yd % 50 === 0) { pen.globalAlpha = unroll; pen.fillText(`${yd} yd`, x, base + 40); } }
+      pen.strokeStyle = '#8f767e'; pen.fillStyle = '#c8b8ba'; pen.lineWidth = 1; pen.font = '400 15px Overpass, sans-serif';
+      pen.textAlign = 'left'; pen.fillText(words.title, x + 72, y + 21); pen.fillText(words.height, left, y + 56);
+      pen.textAlign = 'right'; pen.fillText(words.distance, right, base + 40);
+      pen.globalAlpha = unroll * 0.28; for (let z = 10; z <= 30; z += 10) { trace([[left, base - z * up], [right, base - z * up]]); pen.stroke(); }
+      for (let yd = 0; yd <= trip.far; yd += 25) { const x = mix(left, right, yd / trip.far); pen.globalAlpha = unroll * 0.5; trace([[x, base + 10], [x, base + 18]]); pen.stroke(); if (yd % 50 === 0) { pen.globalAlpha = unroll; pen.textAlign = yd ? 'center' : 'left'; pen.fillText(`${yd} yd`, x, base + 40); } }
       pen.globalAlpha = unroll * 0.5; trace([[left, base + 10], [right, base + 10]]); pen.stroke(); pen.globalAlpha = 1;
     }
     const w = clamp(4.2 * Math.sqrt(zoom), 3.5, 8);

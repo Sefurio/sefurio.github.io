@@ -1,6 +1,6 @@
 // Swiftpath as one scene: scrolling takes the same island through the five stages, then hands it over to play with.
 import { createIsland, measure } from './island.js';
-import { onRoute, choose } from './site.js';
+import { onRoute, choose, windowWords } from './site.js';
 
 const scene = document.querySelector('.scene');
 const figure = scene.querySelector('.terrain');
@@ -30,7 +30,7 @@ export function createScene() {
   const canvas = document.createElement('canvas');
   canvas.setAttribute('role', 'img');
   const still = document.getElementById('terrain');
-  const island = createIsland(canvas);
+  const island = createIsland(canvas, windowWords);
   let trip = null, dead = false, replay = 1, now = 0, shown = -1, moment = '';
 
   function at(v) {
