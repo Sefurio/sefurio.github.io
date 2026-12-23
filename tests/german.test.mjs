@@ -8,7 +8,7 @@ const english = readFileSync(new URL('index.html', root), 'utf8');
 const german = readFileSync(new URL('de/index.html', root), 'utf8');
 
 // Names and code that read the same in both languages.
-const SAME = new Set(['Sefu', 'Swiftpath', 'Rust', 'Lua', 'Tauri, Rust, Svelte', 'Problem', 'Plugin', 'acp://', 'Cloud', 'oh-my-hermes', 'Sefurio/swiftpath-opensource', 'Sefu (@Sefurio)']);
+const SAME = new Set(['Sefu', 'Swiftpath', 'Rust', 'Lua', 'Tauri, Rust, Svelte', 'Problem', 'Fix', 'Plugin', 'acp://', 'Cloud', 'Cleanup', 'oh-my-hermes', 'Sefurio/swiftpath-opensource', 'Sefu (@Sefurio)']);
 
 const words = (html) => {
   const body = html.replace(/<script[\s\S]*?<\/script>|<pre[\s\S]*?<\/pre>/g, '');

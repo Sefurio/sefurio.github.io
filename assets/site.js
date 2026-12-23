@@ -16,16 +16,20 @@ let reversed = false;
 
 const TEXT = {
   en: {
-    there: 'There', back: 'Back', none: 'No way there under these rules.', steep: 'Too steep to stand on. Pick another spot.',
-    drops: (n) => ['', ', plus one drop', ', plus two drops'][n] ?? `, plus ${n} drops`,
-    searched: (n) => `${n} polygons searched.`,
-    label: 'A 3D navigation mesh of a small island with a route on it.',
+    there: 'Outbound: {yards} yd{drops}. {polygons} polygons searched.',
+    back: 'Return: {yards} yd{drops}. {polygons} polygons searched.',
+    drops: ['', ', 1 one-way drop', ', 2 one-way drops', ', {n} one-way drops'],
+    none: 'No route possible under these rules.',
+    steep: 'That spot is too steep. Try another one.',
+    label: '3D navmesh of a small island with an active route.',
   },
   de: {
-    there: 'Hin', back: 'Zurück', none: 'Mit diesen Regeln führt kein Weg dorthin.', steep: 'Zu steil zum Stehen. Bitte eine andere Stelle wählen.',
-    drops: (n) => ['', ', plus ein Sprung', ', plus zwei Sprünge'][n] ?? `, plus ${n} Sprünge`,
-    searched: (n) => `${n} Polygone durchsucht.`,
-    label: 'Ein 3D-Navigationsnetz einer kleinen Insel mit einer Route darauf.',
+    there: 'Hinweg: {yards} yd{drops}. {polygons} Polygone durchsucht.',
+    back: 'Rückweg: {yards} yd{drops}. {polygons} Polygone durchsucht.',
+    drops: ['', ', 1 Sprung nach unten', ', 2 Sprünge nach unten', ', {n} Sprünge nach unten'],
+    none: 'Unter diesen Regeln führt kein Weg dorthin.',
+    steep: 'Hier ist es zu steil. Probier eine andere Stelle.',
+    label: '3D-Navmesh einer kleinen Insel mit aktiver Route.',
   },
 }[document.documentElement.lang];
 
@@ -33,9 +37,11 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const SWEEP = 750;
 let sweep = [];
 
+const fill = (text, values) => text.replace(/\{(\w+)\}/g, (_, key) => values[key]);
 function describe(route) {
   if (!route) return TEXT.none;
-  return `${reversed ? TEXT.back : TEXT.there}: ${Math.round(route.yards)} yd${TEXT.drops(route.drops)}. ${TEXT.searched(route.searched.size)}`;
+  const drops = fill(TEXT.drops[Math.min(route.drops, 3)], { n: route.drops });
+  return fill(reversed ? TEXT.back : TEXT.there, { yards: Math.round(route.yards), drops, polygons: route.searched.size });
 }
 
 // Light up each polygon in the order the solver reached it.
