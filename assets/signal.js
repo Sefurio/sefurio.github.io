@@ -22,6 +22,14 @@ const steps = (keyframes) => ({ frames: keyframes.map((k, i) => ({ ...k, offset:
 const play = (element, keyframes) => { const { frames, options } = steps(keyframes); element.animate(frames, options); };
 const tear = (element) => play(element, [1, 2, 3].map((n) => ({ filter: `url(#tear-${n})` })));
 
+// One tear on purpose, for pictures that change from Problem to Fix. Silent while the animation is paused.
+export function tearNow(elements) {
+  const now = performance.now();
+  if (!running || !mayDrop(now, began)) return;
+  began = now;
+  elements.forEach(tear);
+}
+
 function dropout() {
   const now = performance.now();
   if (!mayDrop(now, began)) return;

@@ -33,9 +33,9 @@ test('a dropout ends, and the page is calm most of the time', () => {
 });
 
 test('only the Problem pictures drop out, never a Fix', () => {
-  const blocks = [...html.matchAll(/<div( class="broken")?><h4>(\w+)<\/h4>/g)];
+  const blocks = [...html.matchAll(/<div class="(broken|mended)"><!--[\s\S]*?<h4>(\w+)<\/h4>/g)];
   assert.equal(blocks.length, 6);
-  for (const [, broken, title] of blocks) assert.equal(Boolean(broken), title === 'Problem', title);
+  for (const [, kind, title] of blocks) assert.equal(kind === 'broken', title === 'Problem', title);
   assert.ok(signal.includes("querySelectorAll('.broken .pic')"));
 });
 

@@ -67,3 +67,11 @@ test('the preview images carry nothing but their origin note', () => {
 test('the preview images show the portrait', () => {
   for (const name of ['og.jpg', 'og-de.jpg']) assert.ok(readFileSync(new URL(`assets/${name}`, root)).length > 70_000, name);
 });
+
+test('the scroll scene and the still diagram say the same', () => {
+  const plain = (text) => text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const drawing = plain(html.match(/<svg class="tall"[\s\S]*?<!--\/arch-->/)[0].replace(/<(title|desc)[\s\S]*?<\/\1>/g, ''));
+  const stages = [...html.match(/<ol class="stages"[\s\S]*?<\/ol>/)[0].matchAll(/<h3>(.*?)<\/h3><div><p>(.*?)<\/p>.*?<p class="tag">(.*?)<\/p>/g)];
+  assert.equal(stages.length, 5);
+  for (const [, title, words, tag] of stages) assert.ok(drawing.includes(`${title} ${words} ${tag}`), title);
+});
