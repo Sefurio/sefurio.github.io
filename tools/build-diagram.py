@@ -167,6 +167,9 @@ def sketch():
         out += f'<path opacity="{o}" d="M{at(a, r)}A{r} {r} 0 0 1 {at(b, r)}"/>'
     for _ in range(9):
         angle, r, w = math.radians(rnd.choice((rnd.uniform(120, 150), rnd.uniform(196, 236)))), rnd.uniform(640, 1300), rnd.uniform(.006, .016)
+        x, y = cx + r * math.cos(angle), cy + r * math.sin(angle)
+        if x < -120 and y < 1010:
+            continue
         out += f'<path class="solid" opacity="{rnd.uniform(.35, .8):.2f}" d="M{at(angle, r)}L{at(angle + w, r + 12)}L{at(angle + w * .8, r + 58)}L{at(angle, r + 40)}Z"/>'
     return out
 

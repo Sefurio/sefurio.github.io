@@ -88,3 +88,14 @@ test('the page ships the same route the solver finds', () => {
   const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.equal(html.match(/<!--route-->([\s\S]*?)<!--\/route-->/)[1], routeMarkup(mesh.solve(home, below)));
 });
+
+test('the search covers the whole route and nothing it could not walk', () => {
+  for (const [a, b] of [[home, below], [below, home]]) {
+    const { searched, polys, seconds } = mesh.solve(a, b);
+    for (const p of polys) assert.ok(searched.has(p) || p === b.poly, `polygon ${p} is on the route but was never searched`);
+    for (const [p, at] of searched) {
+      assert.notEqual(terrain.kinds[p], BLOCKED);
+      assert.ok(at <= seconds);
+    }
+  }
+});

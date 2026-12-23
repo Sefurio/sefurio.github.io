@@ -8,7 +8,7 @@ const css = readFileSync(new URL('assets/style.css', root), 'utf8');
 
 test('every local file the page needs exists', () => {
   const files = [...html.matchAll(/(?:href|src)="(assets\/[^"]+)"/g)].map((m) => m[1]);
-  files.push(...[...css.matchAll(/url\("([^"]+)"\)/g)].map((m) => `assets/${m[1]}`), 'assets/og.png');
+  files.push(...[...css.matchAll(/url\("([^"]+)"\)/g)].map((m) => `assets/${m[1]}`), 'assets/og.jpg', 'assets/og-de.jpg');
   for (const file of files) assert.ok(existsSync(new URL(file, root)), file);
 });
 
@@ -21,7 +21,7 @@ test('every in-page link has a target, and ids are unique', () => {
 test('nothing is loaded from another host', () => {
   assert.doesNotMatch(html, /<(?:script|img|iframe)[^>]+src="https?:/);
   assert.doesNotMatch(css, /url\(["']?https?:/);
-  for (const [tag] of html.matchAll(/<link[^>]+>/g)) if (!tag.includes('canonical')) assert.doesNotMatch(tag, /https?:/);
+  for (const [tag] of html.matchAll(/<link[^>]+>/g)) if (!/rel="(canonical|alternate)"/.test(tag)) assert.doesNotMatch(tag, /https?:/);
 });
 
 const favicon = readFileSync(new URL('assets/favicon.svg', root), 'utf8');
@@ -46,6 +46,20 @@ test('the portrait carries no hidden metadata', () => {
     const data = readFileSync(new URL(file, root));
     for (let at = 12; at < data.length; at += 8 + data.readUInt32LE(at + 4) + (data.readUInt32LE(at + 4) % 2)) {
       assert.ok(!['EXIF', 'XMP ', 'ICCP'].includes(data.toString('latin1', at, at + 4)), file);
+    }
+  }
+});
+
+test('the 404 page links only to files and pages that exist', () => {
+  const lost = readFileSync(new URL('404.html', root), 'utf8');
+  for (const [, path] of lost.matchAll(/href="\/([^"]*)"/g)) assert.ok(existsSync(new URL(path || 'index.html', root)), path);
+});
+
+test('the preview images carry nothing but their origin note', () => {
+  for (const file of ['assets/og.jpg', 'assets/og-de.jpg']) {
+    const data = readFileSync(new URL(file, root));
+    for (let at = 2; data[at + 1] !== 0xda; at += 2 + data.readUInt16BE(at + 2)) {
+      assert.ok(data[at + 1] < 0xe1 || data[at + 1] > 0xef, `${file} has an extra block`);
     }
   }
 });
