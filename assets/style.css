@@ -57,7 +57,7 @@ section.wrap { padding-top: var(--gap); scroll-margin-top: -2rem; }
 .top .lang:hover { color: var(--route); }
 
 /* Header: portrait with the name in front of it */
-.hero { position: relative; display: grid; align-items: center; min-height: clamp(38rem, 58vw, 54rem); overflow: clip; }
+.hero { position: relative; display: grid; align-items: center; min-height: clamp(36rem, 46vw, 44rem); padding-top: 4.5rem; overflow: clip; }
 .portrait { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: 1; }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(to right, transparent, #000 30%) intersect, linear-gradient(to top, transparent, #000 24%); mask: linear-gradient(to right, transparent, #000 30%) intersect, linear-gradient(to top, transparent, #000 24%); }
 .portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--route); stroke-width: 1.6; }
