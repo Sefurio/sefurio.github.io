@@ -2,17 +2,19 @@
 @font-face { font-family: "Overpass Mono"; src: url("fonts/overpass-mono-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 
 :root {
-  --ground: #0c1d22;
-  --panel: #13292f;
-  --line: #2a444a;
-  --edge: #5f7d83;
-  --text: #eef2ea;
-  --soft: #b3c5c0;
-  --route: #ffc24a;
-  --floor: #629681;
-  --steep: #be943e;
-  --slide: #8b422f;
-  --water: #205173;
+  --ground: #101112;
+  --panel: #1b1c1e;
+  --line: #35373a;
+  --edge: #7f8287;
+  --text: #f5f4f0;
+  --soft: #b9b9b5;
+  --route: #ff5a2a;
+  --wire: #a3a5a8;
+  --floor: #c7c5c0;
+  --steep: #d4a953;
+  --slide: #632f22;
+  --blocked: #070708;
+  --water: #32689b;
   --col: clamp(2rem, 5vw, 5rem);
   --gap: clamp(5.5rem, 11vw, 10rem);
   --sans: "Overpass", system-ui, sans-serif;
@@ -89,7 +91,7 @@ figcaption p { max-width: 38rem; }
 .legend li { display: flex; align-items: center; gap: .5rem; }
 .legend i { width: .85rem; height: .85rem; border-radius: 2px; }
 .k-floor { background: var(--floor); } .k-steep { background: var(--steep); } .k-slide { background: var(--slide); } .k-water { background: var(--water); }
-.k-block { background: #071216; border: 1px solid #4a666c; }
+.k-block { background: var(--blocked); border: 1px solid var(--edge); }
 
 /* Swiftpath */
 .links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
@@ -99,14 +101,14 @@ figcaption p { max-width: 38rem; }
 .arch .tall { max-width: 27rem; margin-inline: auto; }
 .arch text { font-family: var(--sans); fill: var(--text); font-size: 15px; }
 .arch .t { font-size: 19px; font-weight: 700; }
-.arch .s { fill: #c4d3ce; }
+.arch .s { fill: var(--soft); }
 .arch .m { font-family: var(--mono); font-size: .93em; font-variant-ligatures: none; }
 .arch .tall text { font-size: 15.5px; }
 .arch .tall .t { font-size: 18px; }
-.arch .box { fill: var(--panel); stroke: #4f6b71; stroke-width: 1.5; }
-.arch .src { fill: none; stroke: #7d979c; stroke-dasharray: 6 5; }
-.arch .wire { fill: none; stroke: #9db3ae; stroke-width: 2; }
-.arch .head { fill: #9db3ae; }
+.arch .box { fill: var(--panel); stroke: var(--edge); stroke-width: 1.5; }
+.arch .src { fill: none; stroke: var(--wire); stroke-dasharray: 6 5; }
+.arch .wire { fill: none; stroke: var(--wire); stroke-width: 2; }
+.arch .head { fill: var(--wire); }
 
 .facts { margin-top: clamp(3rem, 6vw, 5rem); }
 .facts dl + h3 { margin-top: 1.75rem; }

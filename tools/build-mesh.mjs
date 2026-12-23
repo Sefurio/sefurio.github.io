@@ -138,7 +138,7 @@ for (const { a, b, at, polys: owners } of bare.nodes) {
 const start = [172, 60], goals = [[170, 124], [118, 128], [36, 74], [226, 84]];
 
 // Static SVG, painted back to front.
-const RAMP = { [FLOOR]: ['#1b4645', '#74ab90'], [STEEP]: ['#7a5a1e', '#d9ab4b'], [SLIDE]: ['#6d2f22', '#c8694a'], [WATER]: ['#163f5f', '#2a6286'], [BLOCKED]: ['#091519', '#0f2127'] };
+const RAMP = { [FLOOR]: ['#66676a', '#efece4'], [STEEP]: ['#a47a2c', '#f0c56a'], [SLIDE]: ['#4c2219', '#a3553b'], [WATER]: ['#24507e', '#3f7fb8'], [BLOCKED]: ['#070708', '#141517'] };
 const hex = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
 const tone = (kind, t) => { const [a, b] = RAMP[kind].map(hex); return `#${a.map((v, i) => Math.round(mix(v, b[i], t)).toString(16).padStart(2, '0')).join('')}`; };
 const SUN = [-0.55, -0.42, 0.72];

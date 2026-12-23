@@ -23,3 +23,20 @@ test('nothing is loaded from another host', () => {
   assert.doesNotMatch(css, /url\(["']?https?:/);
   for (const [tag] of html.matchAll(/<link[^>]+>/g)) if (!tag.includes('canonical')) assert.doesNotMatch(tag, /https?:/);
 });
+
+const favicon = readFileSync(new URL('assets/favicon.svg', root), 'utf8');
+
+test('no colour on the page is green', () => {
+  const colours = new Set([html.replace(/href="[^"]*"|>[^<]*</g, ''), css, favicon].flatMap((text) => [...text.matchAll(/#[0-9a-f]{6}\b/gi)].map((m) => m[0])));
+  assert.ok(colours.size > 20);
+  for (const colour of colours) {
+    const [r, g, b] = [1, 3, 5].map((i) => parseInt(colour.slice(i, i + 2), 16));
+    assert.ok(g <= Math.max(r, b) + 6, colour);
+  }
+});
+
+test('browser bar and favicon use the page ground', () => {
+  const ground = css.match(/--ground: (#\w{6})/)[1];
+  assert.ok(html.includes(`name="theme-color" content="${ground}"`));
+  assert.ok(favicon.includes(`<rect width="32" height="32" rx="5" fill="${ground}"/>`));
+});
