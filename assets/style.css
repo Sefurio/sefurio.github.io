@@ -16,7 +16,7 @@
   --blocked: #070708;
   --water: #32689b;
   --col: clamp(2rem, 5vw, 5rem);
-  --gap: clamp(5.5rem, 11vw, 10rem);
+  --gap: clamp(5rem, 9vw, 8rem);
   --sans: "Overpass", system-ui, sans-serif;
   --mono: "Overpass Mono", ui-monospace, monospace;
 }
@@ -44,7 +44,7 @@ section.wrap { padding-top: var(--gap); scroll-margin-top: -2rem; }
 .split { display: grid; gap: 1.5rem var(--col); }
 .prose { max-width: 40rem; }
 .prose p + p { margin-top: 1rem; }
-.meta, .source { color: var(--soft); }
+.meta { color: var(--soft); }
 .meta { margin-top: .75rem; max-width: 20rem; }
 
 .skip { position: absolute; left: 1rem; top: -4rem; padding: .6rem 1rem; background: var(--route); color: var(--ground); z-index: 2; }
@@ -71,10 +71,11 @@ section.wrap { padding-top: var(--gap); scroll-margin-top: -2rem; }
 @media (hover: hover) { .live #mesh path:hover { filter: brightness(1.18); } }
 #route { pointer-events: none; }
 #route path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.r-case { stroke: var(--ground); stroke-width: 11; }
-.r-walk { stroke: var(--route); stroke-width: 5; stroke-dasharray: 1; }
-.r-drop { stroke: var(--route); stroke-width: 5; stroke-dasharray: .1 11; }
-.r-from { fill: var(--ground); stroke: var(--route); stroke-width: 5; }
+.r-case { stroke: var(--ground); stroke-width: var(--case-w, 11); }
+.r-walk { stroke: var(--route); stroke-width: var(--route-w, 5); stroke-dasharray: 1; }
+.r-drop { stroke: var(--route); stroke-width: var(--route-w, 5); stroke-dasharray: var(--drop, .1 11); }
+.r-from { fill: var(--ground); stroke: var(--route); stroke-width: var(--route-w, 5); }
+#route circle { r: var(--dot-r, 8px); }
 .r-to { fill: var(--route); stroke: var(--ground); stroke-width: 4; }
 .drawn .r-walk { animation: walk .9s cubic-bezier(.16, 1, .3, 1); }
 @keyframes walk { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
@@ -95,36 +96,41 @@ figcaption p { max-width: 38rem; }
 
 /* Swiftpath */
 .links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
-.arch { margin-top: clamp(3rem, 6vw, 5rem); }
-.arch svg { display: block; width: 100%; height: auto; }
+.arch { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.arch > svg { display: block; width: 100%; height: auto; }
 .arch .wide { display: none; }
 .arch .tall { max-width: 27rem; margin-inline: auto; }
-.arch text { font-family: var(--sans); fill: var(--text); font-size: 15px; }
-.arch .t { font-size: 19px; font-weight: 700; }
-.arch .s { fill: var(--soft); }
-.arch .m { font-family: var(--mono); font-size: .93em; font-variant-ligatures: none; }
-.arch .tall text { font-size: 15.5px; }
-.arch .tall .t { font-size: 18px; }
-.arch .box { fill: var(--panel); stroke: var(--edge); stroke-width: 1.5; }
-.arch .src { fill: none; stroke: var(--wire); stroke-dasharray: 6 5; }
-.arch .wire { fill: none; stroke: var(--wire); stroke-width: 2; }
-.arch .head { fill: var(--wire); }
+.arch text, .pic text { font-family: var(--sans); fill: var(--text); font-size: 15px; }
+.arch .t { font-size: 18.5px; font-weight: 700; }
+.arch .s, .pic .s { fill: var(--soft); }
+.box { fill: var(--panel); stroke: var(--edge); stroke-width: 1.5; }
+.wire { fill: none; stroke: var(--wire); stroke-width: 2; }
+.head { fill: var(--wire); }
+.mini { --route-w: 15; --case-w: 34; --dot-r: 21px; --drop: .1 34; }
+.mini .line { fill: none; stroke: var(--wire); stroke-width: 2; }
+#points { fill: none; stroke: var(--floor); stroke-width: 9; stroke-linecap: round; }
 
-.facts { margin-top: clamp(3rem, 6vw, 5rem); }
-.facts dl + h3 { margin-top: 1.75rem; }
-.facts dl > div { padding-block: 1rem; border-top: 1px solid var(--line); display: grid; gap: .25rem 2rem; }
-.facts dl > div:first-child { padding-top: 0; border-top: 0; }
-.facts dt { font-weight: 700; }
-.facts dd { color: var(--soft); max-width: 38rem; }
-.facts b { color: var(--text); font-weight: 700; }
+/* One line style for every route on the page */
+.go { fill: none; stroke: var(--route); stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.dots { stroke-dasharray: .1 9; }
+.start { fill: var(--ground); stroke: var(--route); stroke-width: 3; }
+.end, .tip { fill: var(--route); }
+
+.checked { margin-top: 2rem; max-width: 52rem; color: var(--soft); }
+.checked b, .checked a { color: var(--text); }
+.checked a:hover { color: var(--route); }
 
 /* Contributions */
 .fixes { margin-top: clamp(2.5rem, 5vw, 4rem); display: grid; gap: 1rem; }
 .fix { --pad: clamp(1.5rem, 3vw, 2.25rem); background: var(--panel); border-radius: 6px; padding: var(--pad); display: grid; gap: 1.5rem var(--col); }
 .fix .data { margin-top: .75rem; color: var(--soft); font-size: .875rem; line-height: 1.6; }
-.fix h4 { margin-bottom: .35rem; }
-.fix .merge { margin-top: .75rem; color: var(--soft); font-size: .9375rem; line-height: 1.5; }
-.fix p { max-width: 34rem; }
+.fix .data a { color: var(--text); }
+.fix .data a:hover { color: var(--route); }
+.fix .pic { display: block; width: 100%; max-width: 24rem; height: auto; margin-block: .9rem 1rem; }
+.fix p { max-width: 24rem; }
+.pic .box { fill: var(--ground); }
+.pic .off { stroke-dasharray: 5 5; }
+.pic .stop { stroke: var(--text); stroke-width: 4; stroke-linecap: round; }
 
 .issues { margin-top: clamp(3.5rem, 6vw, 5rem); }
 .issues h3 { font-size: 1.5rem; }
@@ -134,24 +140,25 @@ td { vertical-align: top; padding: .9rem 2rem .8rem 0; border-top: 1px solid var
 td:first-child { font-family: var(--mono); font-size: .9375rem; white-space: nowrap; }
 td:last-child, th:last-child { padding-right: 0; }
 .no { color: var(--soft); }
-.issues .source { margin-top: 1.5rem; }
 
 .building .split { border-block: 1px solid var(--line); padding-block: clamp(2rem, 4vw, 3rem); }
 .building h2 { font-size: clamp(1.5rem, 2.2vw, 1.75rem); line-height: 1.2; letter-spacing: -.012em; }
 
-.rules { display: grid; gap: 2.25rem; max-width: 44rem; }
-.rules p { margin-top: .4rem; color: var(--soft); max-width: 40rem; }
-.rules a { color: var(--text); }
-.rules a:hover { color: var(--route); }
+/* The three steps are stops on one route: vertical on phones, horizontal from 62rem */
+.way { --dot: 1.25rem; list-style: none; margin: 2rem 0 0; padding: 0; display: grid; }
+.way li { position: relative; padding: 0 0 2rem 2.5rem; }
+.way li::before { content: ""; position: absolute; left: calc(var(--dot) / 2 - 2px); top: .5rem; bottom: -.5rem; width: 4px; background: var(--route); }
+.way li::after { content: ""; position: absolute; left: 0; top: .15rem; width: var(--dot); height: var(--dot); box-sizing: border-box; border-radius: 50%; border: 4px solid var(--route); background: var(--ground); }
+.way li:last-child { padding-bottom: 0; }
+.way li:last-child::before { display: none; }
+.way li:last-child::after { background: var(--route); }
+.way p { margin-top: .4rem; color: var(--soft); max-width: 24rem; }
 
 footer.wrap { margin-top: var(--gap); padding-block: 2rem 3rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .5rem 3rem; justify-content: space-between; color: var(--soft); }
 footer a { color: var(--text); }
 
 @media (max-width: 46rem) {
-  .r-walk, .r-drop, .r-from { stroke-width: 9; }
-  .r-case { stroke-width: 18; }
-  #route circle { r: 15px; }
-  .r-drop { stroke-dasharray: .1 19; }
+  #terrain { --route-w: 9; --case-w: 18; --dot-r: 15px; --drop: .1 19; }
   .terrain { margin-inline: -1rem; }
   .terrain-bar, figcaption { margin-inline: 1rem; }
   #readout { width: 100%; }
@@ -161,24 +168,19 @@ footer a { color: var(--text); }
   td:last-child { grid-column: 2; margin-top: .35rem; }
 }
 
-@media (min-width: 46rem) {
-  .facts dl + h3 { margin-top: 1.75rem; }
-.facts dl > div { grid-template-columns: 15.5rem 1fr; }
-}
-
 @media (min-width: 62rem) {
   .split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-  .facts .source { grid-column: 2; }
-  .facts dl + h3 + dl { margin-top: 1.75rem; }
   .hero-text { padding-top: 3rem; }
   .terrain { margin-right: calc(-1 * clamp(0rem, (100vw - 80rem) / 2, 5rem)); }
   /* First column ends where the page grid does, so Problem lines up with the text above. */
   .fix { grid-template-columns: calc((100% + 2 * var(--pad) - var(--col)) / 3 - var(--pad)) minmax(0, 1fr) minmax(0, 1fr); }
   .issues { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 0 var(--col); }
-  .issues h3 { grid-row: 1 / 3; }
   .issues table { margin-top: 0; }
-  .issues .source { grid-column: 2; }
   td:nth-child(2) { width: 58%; }
+  .way { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2.75rem; }
+  .way li { padding: 2.25rem var(--col) 0 0; }
+  .way li::before { left: .5rem; right: -.5rem; top: calc(var(--dot) / 2 - 2px); bottom: auto; width: auto; height: 4px; }
+  .way li::after { top: 0; }
 }
 
 /* The wide diagram only where its text stays at 13px or more. */

@@ -1,48 +1,67 @@
-"""Draws the Swiftpath architecture diagram (wide and tall) into index.html.
+"""Draws the Swiftpath diagram and the problem and fix pictures into index.html.
 
-Run: python3 tools/build-diagram.py
+Run after build-mesh.mjs: python3 tools/build-diagram.py
 """
+import re
 from pathlib import Path
 
 PAGE = Path(__file__).resolve().parent.parent / "index.html"
+html = PAGE.read_text()
+
+
+def put(name, content):
+    global html
+    start, end = html.index(f"<!--{name}-->") + len(f"<!--{name}-->"), html.index(f"<!--/{name}-->")
+    html = html[:start] + content + html[end:]
+
+
+# ---- Swiftpath: five stages, each with its picture ----
+
 TITLE = "Swiftpath architecture"
 DESC = (
-    "The installed game client is read by the world reader, which hands geometry to the 3D navigation mesh. "
-    "The mesh is built in two passes: C++ with Recast and Detour for slopes, water and elevators, then one-way drops "
-    "that Rust finds and C++ adds. The mesh feeds the pathfinder, whose walking times go to the route solver, which "
-    "produces 49 leveling guides for the Lua addon. The mesh also feeds a compact travel map for routing in the game. "
-    "The addon saves data that the companion app reads. Only with consent, the companion sends measurements to a "
-    "telemetry receiver."
+    "The world reader takes terrain, buildings and water from the installed game client. From that, C++ with Recast and "
+    "Detour builds a 3D navigation mesh, and Rust adds one-way drops. The route solver uses walking times from the mesh "
+    "and writes the leveling guides for the Lua addon. A compact travel map also goes from the mesh to the addon, for "
+    "routing in the game. The companion app reads what the addon saved and shows how each session went."
 )
+STAGES = [
+    ("points", "World reader", ["Reads terrain, buildings", "and water from the game"], "Rust"),
+    ("mesh", "3D navigation mesh", ["Slopes, water, elevators", "and one-way drops"], "C++ and Rust"),
+    ("route", "Route solver", ["Annealing over a quest", "and combat simulator"], "Rust"),
+    ("arrow", "Swiftpath addon", ["Guides and a waypoint", "arrow inside the game"], "Lua"),
+    ("window", "Companion app", ["Shows how each", "session went"], "Tauri, Rust, Svelte"),
+]
+ISLAND = "50 84 1000 450"
+DRAWN = {
+    "points": (ISLAND, '<use href="#points"/>'),
+    "mesh": (ISLAND, '<use href="#mesh"/>'),
+    "route": (ISLAND, '<use href="#mesh" opacity=".32"/><use href="#route"/>'),
+    "arrow": (
+        "0 0 224 124",
+        '<path class="go dots" d="M112 62C140 44 158 46 184 28"/><circle class="end" cx="186" cy="27" r="7"/>'
+        '<path class="tip" d="M0-30 20 24 0 13-20 24z" transform="translate(88 76) rotate(58)"/>',
+    ),
+    "window": (
+        "0 0 224 124",
+        '<rect class="line" x="46" y="20" width="132" height="88" rx="4"/><path class="line" d="M46 38H178"/>'
+        '<path class="go" d="M64 92C78 66 92 58 106 70S122 98 138 88 146 62 162 58"/><circle class="start" cx="64" cy="92" r="5"/><circle class="end" cx="162" cy="58" r="5"/>',
+    ),
+}
 
 
-def m(text):
-    return f'<tspan class="m">{text}</tspan>'
+def picture(kind, x, y, w, h):
+    view, body = DRAWN[kind]
+    return f'<svg class="mini" x="{x}" y="{y}" width="{w}" height="{h}" viewBox="{view}" aria-hidden="true">{body}</svg>'
 
 
-def box(x, y, w, h, title, lines, tags, cls="", pad=18):
-    out = f'<rect class="box {cls}" x="{x}" y="{y}" width="{w}" height="{h}" rx="5"/>'
-    out += f'<text class="t" x="{x + pad}" y="{y + 32}">{title}</text>'
-    for i, line in enumerate(lines):
-        out += f'<text class="s" x="{x + pad}" y="{y + 57 + i * 20}">{line}</text>'
-    for i, tag in enumerate(tags):
-        out += f'<text x="{x + pad}" y="{y + h - 16 - (len(tags) - 1 - i) * 20}">{tag}</text>'
-    return out
+def words(x, y, title, lines, tag):
+    out = f'<text class="t" x="{x}" y="{y}">{title}</text>'
+    out += "".join(f'<text class="s" x="{x}" y="{y + 25 + i * 20}">{line}</text>' for i, line in enumerate(lines))
+    return out + f'<text x="{x}" y="{y + 75}">{tag}</text>'
 
 
 def wire(path, key):
     return f'<path class="wire" d="{path}" marker-end="url(#{key})"/>'
-
-
-def note(x, y, text):
-    return f'<text class="s" x="{x}" y="{y}">{text}</text>'
-
-
-def mini(x, y, w, h, view):
-    return (
-        f'<svg class="mini" x="{x}" y="{y}" width="{w}" height="{h}" viewBox="{view}" '
-        'preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#mesh"/><use href="#route"/></svg>'
-    )
 
 
 def svg(cls, view, body, key):
@@ -56,59 +75,65 @@ def svg(cls, view, body, key):
     )
 
 
-def mesh_text(x, y):
-    return (
-        f'<text class="t" x="{x}" y="{y}">3D navigation mesh</text>'
-        f'<text class="s" x="{x}" y="{y + 28}">Pass 1: slopes, water, elevators</text><text x="{x}" y="{y + 48}">C++, Recast and Detour</text>'
-        f'<text class="s" x="{x}" y="{y + 80}">Pass 2: one-way drops off ledges</text><text x="{x}" y="{y + 100}">Rust finds them, C++ adds them</text>'
-        f'<text class="s" x="{x}" y="{y + 132}">{m(".navmesh")} and {m(".wrng")} per continent</text>'
-    )
-
-
 def wide():
-    k = "aw"
-    b = box(1, 196, 196, 128, "Game client", ["CASC and DB2 files,", "read-only"], ["1.60.1"], "src")
-    b += wire("M197 260H246", k)
-    b += box(250, 196, 196, 128, "World reader", ["Reads terrain,", "buildings and water"], [f"{m('wr-world')}, Rust"])
-    b += wire("M446 260H495", k)
-    b += '<rect class="box" x="499" y="92" width="312" height="336" rx="5"/>' + mini(500, 93, 310, 150, "270 108 640 310") + mesh_text(517, 278)
-    b += wire("M811 170H838V65H860", k) + wire("M811 350H860", k)
-    b += box(864, 1, 186, 128, "Pathfinder", ["Walking times and", "distance tables"], [f"{m('wr-nav')}, Rust"])
-    b += wire("M1050 65H1076", k)
-    b += box(1080, 1, 199, 148, "Route solver", ["Annealing over a quest", "and combat simulator"], [m("wr-search, wr-sim"), "Rust"])
-    b += wire("M1180 149V273", k) + note(1194, 216, "49 guides")
-    b += box(864, 286, 186, 128, "Travel map", ["Compact version for", "routing in the game"], [f"{m('reisekarte')}, Rust"])
-    b += wire("M1050 350H1076", k)
-    b += box(1080, 277, 199, 146, "Swiftpath addon", ["Guides, waypoint arrow", "and routing in the game,", "plus session records"], ["Lua 5.1"])
-    b += wire("M1180 423V506", k) + note(1194, 470, "saved data")
-    b += box(1080, 510, 199, 128, "Companion app", ["Shows how each", "session went"], ["Tauri, Rust, Svelte"])
-    b += wire("M1080 574H815", k) + note(893, 560, "only with consent")
-    b += box(499, 510, 312, 128, "Telemetry receiver", ["Stores no raw IP addresses,", "drops duplicates"], ["Cloudflare Worker"])
-    return svg("wide", "0 0 1280 639", b, k)
+    w, gap, pic, h, out = 223, 41, 124, 240, ""
+    for i, (kind, *text) in enumerate(STAGES):
+        x = 1 + i * (w + gap)
+        out += f'<rect class="box" x="{x}" y="1" width="{w}" height="{h}" rx="5"/>' + picture(kind, x, 4, w, pic) + words(x + 16, 154, *text)
+        if i:
+            out += wire(f"M{x - gap} 121H{x - 4}", "aw")
+    mesh, addon = 1 + (w + gap) + w // 2, 1 + 3 * (w + gap) + w // 2
+    out += wire(f"M{mesh} 241V286H{addon}V246", "aw")
+    out += f'<text class="s" x="{(mesh + addon) // 2}" y="274" text-anchor="middle">compact travel map, for routing in the game</text>'
+    return svg("wide", "0 0 1281 288", out, "aw")
 
 
 def tall():
-    k, p = "at", 14
-    b = box(1, 1, 358, 90, "Game client", ["CASC and DB2 files, read-only, 1.60.1"], [], "src", p)
-    b += wire("M180 91V116", k)
-    b += box(1, 120, 358, 108, "World reader", ["Reads terrain, buildings and water"], [f"{m('wr-world')}, Rust"], pad=p)
-    b += wire("M180 228V253", k)
-    b += '<rect class="box" x="1" y="257" width="358" height="324" rx="5"/>' + mini(2, 258, 356, 140, "180 108 788 310") + mesh_text(1 + p, 432)
-    b += wire("M87 581V606", k) + wire("M273 581V606", k)
-    b += box(1, 610, 172, 128, "Pathfinder", ["Walking times and", "distance tables"], [f"{m('wr-nav')}, Rust"], pad=p)
-    b += box(187, 610, 172, 148, "Travel map", ["Compact version", "for routing in", "the game"], [f"{m('reisekarte')}, Rust"], pad=p)
-    b += wire("M87 738V763", k)
-    b += box(1, 767, 172, 168, "Route solver", ["Annealing over a", "quest and combat", "simulator"], [m("wr-search"), f"{m('wr-sim')}, Rust"], pad=p)
-    b += wire("M87 935V974", k) + note(101, 960, "49 guides")
-    b += wire("M273 758V974", k)
-    b += box(1, 978, 358, 128, "Swiftpath addon", ["Guides, waypoint arrow and routing", "in the game, plus session records"], ["Lua 5.1"], pad=p)
-    b += wire("M180 1106V1145", k) + note(194, 1131, "saved data")
-    b += box(1, 1149, 358, 108, "Companion app", ["Shows how each session went"], ["Tauri, Rust, Svelte"], pad=p)
-    b += wire("M180 1257V1296", k) + note(194, 1282, "only with consent")
-    b += box(1, 1300, 358, 108, "Telemetry receiver", ["No raw IP addresses, no duplicates"], ["Cloudflare Worker"], pad=p)
-    return svg("tall", "0 0 360 1409", b, k)
+    h, gap, out = 118, 28, ""
+    for i, (kind, *text) in enumerate(STAGES):
+        y = 1 + i * (h + gap)
+        out += f'<rect class="box" x="1" y="{y}" width="358" height="{h}" rx="5"/>' + picture(kind, 6, y, 146, h) + words(164, y + 29, *text)
+        if i:
+            out += wire(f"M79 {y - gap}V{y - 4}", "at")
+    return svg("tall", f"0 0 360 {len(STAGES) * (h + gap) - gap + 2}", out, "at")
 
 
-html = PAGE.read_text()
-start, end = html.index("<!--arch-->") + len("<!--arch-->"), html.index("<!--/arch-->")
-PAGE.write_text(html[:start] + wide() + tall() + html[end:])
+mesh = html[html.index("<!--mesh-->") : html.index("<!--/mesh-->")]
+points = sorted({(float(x), float(y)) for x, y in re.findall(r"[ML]([\d.]+) ([\d.]+)", mesh)})
+dots = "".join(f"M{x:g} {y:g}h0" for x, y in points)
+put("points", f'<path id="points" d="{dots}"/>')
+put("arch", wide() + tall())
+
+
+# ---- Problem and fix: where the route went, and where it goes now ----
+
+
+def node(x, y, w, lines, cls=""):
+    h = 22 + 18 * len(lines)
+    top = y - h / 2
+    out = f'<rect class="box {cls}" x="{x}" y="{top:g}" width="{w}" height="{h}" rx="4"/>'
+    return out + "".join(f'<text class="{"s" if i or cls else ""}" x="{x + 12}" y="{top + 26 + i * 18:g}">{line}</text>' for i, line in enumerate(lines))
+
+
+def go(x1, y1, x2, y2):
+    mid = (x1 + x2) / 2
+    return f'<path class="go" d="M{x1} {y1}C{mid:g} {y1} {mid:g} {y2} {x2} {y2}"/><circle class="start" cx="{x1}" cy="{y1}" r="5"/><circle class="end" cx="{x2}" cy="{y2}" r="5.5"/>'
+
+
+def pic(label, body):
+    return f'<svg class="pic" viewBox="0 0 340 128" role="img" aria-label="{label}">{body}</svg>'
+
+
+skills = node(1, 28, 118, ["Skill, on"]) + node(1, 100, 118, ["Skill, off"], "off") + node(227, 64, 112, ["Hints"])
+put("skills-problem", pic("Both the active and the turned-off skill lead to the hints.", skills + go(119, 28, 227, 56) + go(119, 100, 227, 72)))
+put("skills-fix", pic("Only the active skill leads to the hints.", skills + go(119, 28, 227, 64)))
+
+plugin = node(1, 64, 118, ["Plugin", "acp://"]) + node(207, 31, 132, ["Local model", "reduced toolset"]) + node(207, 98, 132, ["Cloud", "full toolset"])
+put("plugin-problem", pic("The plugin leads to the local model with a reduced toolset.", plugin + go(119, 64, 207, 31)))
+put("plugin-fix", pic("The plugin leads to the cloud with the full toolset.", plugin + go(119, 64, 207, 98)))
+
+profile = node(1, 64, 118, ["Clean up", "work profile"]) + node(207, 28, 132, ["Work"]) + node(207, 100, 132, ["Personal"])
+put("profile-problem", pic("Cleaning up the work profile leads to the personal profile.", profile + go(119, 64, 207, 100)))
+put("profile-fix", pic("The command stops before it reaches either profile.", profile + go(119, 64, 160, 64) + '<path class="stop" d="M174 40V88"/>'))
+
+PAGE.write_text(html)

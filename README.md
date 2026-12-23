@@ -5,7 +5,7 @@ Source of [sefurio.github.io](https://sefurio.github.io): one static page in pla
 - `index.html`, `assets/`: the site
 - `assets/navmesh.js`: the small route solver behind the terrain in the header
 - `tools/build-mesh.mjs`: regenerates the synthetic terrain and its static SVG
-- `tools/build-diagram.py`: redraws the architecture diagram
+- `tools/build-diagram.py`: redraws the Swiftpath diagram and the problem and fix pictures (run it after `build-mesh.mjs`)
 - `tests/`: run with `node --test`
 
 Preview locally with `python3 -m http.server`.
