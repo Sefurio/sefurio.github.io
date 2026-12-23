@@ -19,19 +19,20 @@ def put(name, content):
 
 # ---- Swiftpath: five stages, each with its picture ----
 
-TITLE = "Swiftpath architecture"
+TITLE = "Swiftpath pipeline"
 DESC = (
-    "The world reader takes terrain, buildings and water from the installed game client. From that, C++ with Recast and "
-    "Detour builds a 3D navigation mesh, and Rust adds one-way drops. The route solver uses walking times from the mesh "
-    "and writes the leveling guides for the Lua addon. A compact travel map also goes from the mesh to the addon, for "
-    "routing in the game. The companion app reads what the addon saved and shows how each session went."
+    "The client parser reads terrain, buildings and water from the installed game client. C++ with Recast and Detour "
+    "builds the 3D navmesh, and Rust adds one-way drops. The route solver uses walking times from the 3D navmesh, "
+    "runs simulated annealing with a quest and combat simulator, and writes leveling guides for the Swiftpath addon. "
+    "A compact travel map goes straight from the 3D navmesh to the Swiftpath addon for live in-game routing. The "
+    "desktop app reads saved addon data and shows session stats."
 )
 STAGES = [
-    ("points", "World reader", ["Reads terrain, buildings", "and water from the game"], "Rust"),
-    ("mesh", "3D navigation mesh", ["Slopes, water, elevators", "and one-way drops"], "C++ and Rust"),
-    ("route", "Route solver", ["Annealing over a quest", "and combat simulator"], "Rust"),
-    ("arrow", "Swiftpath addon", ["Guides and a waypoint", "arrow inside the game"], "Lua"),
-    ("window", "Companion app", ["Shows how each", "session went"], "Tauri, Rust, Svelte"),
+    ("points", "Client parser", ["Terrain, buildings and", "water from the client"], "Rust"),
+    ("mesh", "3D navmesh", ["Slopes, water, elevators", "and one-way drops"], "C++ and Rust"),
+    ("route", "Route solver", ["Annealing with a quest", "and combat simulator"], "Rust"),
+    ("arrow", "Swiftpath addon", ["Leveling guides and", "waypoint arrow in-game"], "Lua"),
+    ("window", "Desktop app", ["Session stats from", "saved addon data"], "Tauri, Rust, Svelte"),
 ]
 ISLAND = "50 84 1000 450"
 DRAWN = {
@@ -86,7 +87,7 @@ def wide():
             out += wire(f"M{x - gap} 121H{x - 4}", "aw")
     mesh, addon = 1 + (w + gap) + w // 2, 1 + 3 * (w + gap) + w // 2
     out += wire(f"M{mesh} 241V286H{addon}V246", "aw")
-    out += f'<text class="s" x="{(mesh + addon) // 2}" y="274" text-anchor="middle">compact travel map, for routing in the game</text>'
+    out += f'<text class="s" x="{(mesh + addon) // 2}" y="274" text-anchor="middle">Compact travel map for live in-game routing</text>'
     return svg("wide", "0 0 1281 288", out, "aw")
 
 
@@ -126,17 +127,17 @@ def pic(label, body):
     return f'<svg class="pic" viewBox="0 0 340 128" role="img" aria-label="{label}">{body}</svg>'
 
 
-skills = node(1, 28, 118, ["Skill, on"]) + node(1, 100, 118, ["Skill, off"], "off") + node(227, 64, 112, ["Hints"])
-put("skills-problem", pic("Both the active and the turned-off skill lead to the hints.", skills + go(119, 28, 227, 56) + go(119, 100, 227, 72)))
-put("skills-fix", pic("Only the active skill leads to the hints.", skills + go(119, 28, 227, 64)))
+skills = node(1, 28, 118, ["Skill: on"]) + node(1, 100, 118, ["Skill: off"], "off") + node(227, 64, 112, ["Hints"])
+put("skills-problem", pic("Arrows from Skill: on and Skill: off both point to Hints.", skills + go(119, 28, 227, 56) + go(119, 100, 227, 72)))
+put("skills-fix", pic("Only the arrow from Skill: on points to Hints.", skills + go(119, 28, 227, 64)))
 
 plugin = node(1, 64, 118, ["Plugin", "acp://"]) + node(207, 31, 132, ["Local model", "reduced toolset"]) + node(207, 98, 132, ["Cloud", "full toolset"])
-put("plugin-problem", pic("The plugin leads to the local model with a reduced toolset.", plugin + go(119, 64, 207, 31)))
-put("plugin-fix", pic("The plugin leads to the cloud with the full toolset.", plugin + go(119, 64, 207, 98)))
+put("plugin-problem", pic("The plugin points to Local model with a reduced toolset.", plugin + go(119, 64, 207, 31)))
+put("plugin-fix", pic("The plugin points to Cloud with the full toolset.", plugin + go(119, 64, 207, 98)))
 
-profile = node(1, 64, 118, ["Clean up", "work profile"]) + node(207, 28, 132, ["Work"]) + node(207, 100, 132, ["Personal"])
-put("profile-problem", pic("Cleaning up the work profile leads to the personal profile.", profile + go(119, 64, 207, 100)))
-put("profile-fix", pic("The command stops before it reaches either profile.", profile + go(119, 64, 160, 64) + '<path class="stop" d="M174 40V88"/>'))
+profile = node(1, 64, 118, ["Cleanup", "work profile"]) + node(207, 28, 132, ["Work"]) + node(207, 100, 132, ["Personal"])
+put("profile-problem", pic("Cleanup targeting the work profile hits the personal profile instead.", profile + go(119, 64, 207, 100)))
+put("profile-fix", pic("The command stops before reaching either profile.", profile + go(119, 64, 160, 64) + '<path class="stop" d="M174 40V88"/>'))
 
 
 # ---- Header: construction lines that carry the portrait's background on to the left ----
@@ -151,7 +152,7 @@ def sketch():
     # The name and the intro sit here, in the portrait's own coordinates. No line crosses them.
     def clear(angle, r, step):
         spots = ((cx + (r + step * k / 8) * math.cos(angle), cy + (r + step * k / 8) * math.sin(angle)) for k in range(9))
-        return all(x > -120 or not 240 < y < 1150 for x, y in spots)
+        return all(x > -120 or not 240 < y < 1240 for x, y in spots)
 
     for i in range(26):
         angle = math.radians(118 + i * 5.2 + rnd.uniform(-1.6, 1.6))
@@ -168,7 +169,7 @@ def sketch():
     for _ in range(9):
         angle, r, w = math.radians(rnd.choice((rnd.uniform(120, 150), rnd.uniform(196, 236)))), rnd.uniform(640, 1300), rnd.uniform(.006, .016)
         x, y = cx + r * math.cos(angle), cy + r * math.sin(angle)
-        if x < -120 and y < 1150:
+        if x < -120 and y < 1240 or x < 260 and y > 1100:
             continue
         out += f'<path class="solid" opacity="{rnd.uniform(.35, .8):.2f}" d="M{at(angle, r)}L{at(angle + w, r + 12)}L{at(angle + w * .8, r + 58)}L{at(angle, r + 40)}Z"/>'
     return out

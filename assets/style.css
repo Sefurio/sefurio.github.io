@@ -29,11 +29,11 @@ body { margin: 0; color: var(--text); font: 400 1.0625rem/1.6 var(--sans); font-
 
 h1, h2, h3, h4, p, ul, figure { margin: 0; padding: 0; }
 h1, h2, h3 { text-wrap: balance; font-weight: 700; }
-h1 { font-size: clamp(4.5rem, 9vw, 6rem); line-height: .9; letter-spacing: -.035em; }
+h1 { width: fit-content; font-size: clamp(4.5rem, 9vw, 6rem); line-height: .9; letter-spacing: -.035em; }
 h2 { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -.022em; }
 h3 { font-size: 1.375rem; line-height: 1.25; letter-spacing: -.01em; }
 h4 { font-size: 1.125rem; line-height: 1.4; font-weight: 700; }
-p { text-wrap: pretty; }
+p, li { text-wrap: pretty; }
 .keep { white-space: nowrap; }
 code, .data { font-family: var(--mono); font-size: .9em; font-variant-ligatures: none; }
 a { color: inherit; text-decoration: underline; text-decoration-color: var(--route); text-decoration-thickness: 2px; text-underline-offset: .22em; transition: color .15s; }
@@ -59,14 +59,21 @@ section.wrap { padding-top: var(--gap); scroll-margin-top: -2rem; }
 /* Header: portrait with the name in front of it */
 .hero { position: relative; display: grid; align-items: center; min-height: clamp(36rem, 46vw, 44rem); padding-top: 4.5rem; overflow: clip; }
 .portrait { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: 1; }
-.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(to right, transparent, #000 30%) intersect, linear-gradient(to top, transparent, #000 24%); mask: linear-gradient(to right, transparent, #000 30%) intersect, linear-gradient(to top, transparent, #000 24%); }
+.portrait :is(img, canvas) { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(to right, transparent, #000 30%) intersect, linear-gradient(to top, transparent, #000 24%); mask: linear-gradient(to right, transparent, #000 30%) intersect, linear-gradient(to top, transparent, #000 24%); }
+.portrait canvas { position: absolute; inset: 0; visibility: hidden; }
+.portrait.live canvas { visibility: visible; }
+.portrait.live img { opacity: 0; } /* the canvas shows it, the image keeps its description */
 .portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--route); stroke-width: 1.6; }
 .portrait .solid { fill: var(--route); stroke: none; }
 .hero-text { position: relative; }
 .role { margin-top: 1.5rem; max-width: 24rem; font-size: clamp(1.5rem, 2.3vw, 1.875rem); font-weight: 700; line-height: 1.2; letter-spacing: -.012em; text-wrap: balance; }
 .lead { margin-top: 1rem; max-width: 27rem; font-size: 1.1875rem; line-height: 1.5; text-wrap: balance; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 2rem; }
-.who { margin-top: 2rem; color: var(--soft); }
+.who { margin-top: 2rem; color: var(--soft); display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+#motion { font: inherit; color: inherit; background: none; border: 0; padding: .35rem 0; margin-block: -.35rem; cursor: pointer; text-decoration: underline; text-decoration-color: var(--edge); text-decoration-thickness: 1px; text-underline-offset: .28em; transition: color .15s; }
+#motion:hover { color: var(--route); }
+#motion[hidden] { display: none; }
+.filters { position: absolute; }
 .button, .terrain button { display: inline-block; font: 700 1rem/1 var(--sans); padding: .95rem 1.25rem .8rem; border-radius: 4px; cursor: pointer; text-decoration: none; transition: background-color .15s, color .15s, border-color .15s; }
 .button { background: var(--route); color: var(--ground); border: 2px solid var(--route); }
 .button:hover { background: var(--text); border-color: var(--text); color: var(--ground); }
@@ -163,7 +170,9 @@ pre .add { color: var(--text); background: rgb(255 48 56 / .13); }
 pre .add::before { content: "+"; color: var(--route); }
 pre .del { opacity: .75; }
 pre .del::before { content: "−"; color: var(--route); }
-.also { margin-top: 2.5rem; max-width: 52rem; color: var(--soft); }
+.also { margin-top: clamp(2.5rem, 5vw, 4rem); }
+.also ul { list-style: none; display: grid; gap: .75rem; max-width: 40rem; color: var(--soft); }
+.also li { text-wrap: balance; }
 .also a { color: var(--text); }
 .also a:hover { color: var(--route); }
 
@@ -200,12 +209,13 @@ footer.wrap { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(2.5rem, 5
   .role, .lead { max-width: 27rem; }
   .hero { display: block; }
   .portrait { position: relative; margin-top: 4rem; width: 100%; height: min(100vw, 32rem); aspect-ratio: auto; }
-  .portrait img { object-position: 50% 20%; -webkit-mask: linear-gradient(to bottom, transparent, #000 12% 58%, transparent 96%); mask: linear-gradient(to bottom, transparent, #000 12% 58%, transparent 96%); }
+  .portrait :is(img, canvas) { object-position: 50% 20%; -webkit-mask: linear-gradient(to bottom, transparent, #000 12% 58%, transparent 96%); mask: linear-gradient(to bottom, transparent, #000 12% 58%, transparent 96%); }
   .hero-text { margin-top: -5.5rem; }
   #terrain { --route-w: 9; --case-w: 18; --dot-r: 15px; --drop: .1 19; }
   .terrain { margin-inline: -1rem; }
   .terrain-bar, figcaption { margin-inline: 1rem; }
   #readout { width: 100%; }
+  .keep { white-space: normal; overflow-wrap: anywhere; }
 }
 
 @media (min-width: 62rem) {
@@ -234,7 +244,14 @@ footer.wrap { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(2.5rem, 5
   .arch .tall { display: none; }
 }
 
+/* The menu stays on one line on every phone, also next to a scrollbar. */
+@media (max-width: 26rem) {
+  .top nav { flex-wrap: nowrap; gap: clamp(.4rem, 2.4vw, .8rem); font-size: clamp(.8125rem, 3.7vw, .9375rem); }
+  .top a { white-space: nowrap; }
+}
+
 @media (max-width: 22.5rem) {
+  .top nav { margin-right: -1rem; }
   .portrait { margin-top: 5.5rem; }
   .arch, .fixes { margin-inline: -1rem; }
   .fix { --pad: 1rem; }
