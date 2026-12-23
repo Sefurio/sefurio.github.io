@@ -6,6 +6,9 @@ export const LENGTH = FRAMES.reduce((sum, { hold }) => sum + hold, 0);
 export const GAP = [3200, 6800];
 export const LEAST_GAP = 1000;
 
+// However often someone clicks, dropouts keep this distance.
+export const mayDrop = (now, began) => now - began >= LEAST_GAP;
+
 export const wait = (random = Math.random) => GAP[0] + random() * (GAP[1] - GAP[0]);
 
 // How strongly the picture is torn a given time after a dropout began.

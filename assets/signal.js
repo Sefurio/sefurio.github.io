@@ -1,6 +1,6 @@
 // The page behaves like a live signal: the portrait and the name drop out together now and then.
 // Further down only the "Problem" pictures drop out. The "Fix" pictures never do.
-import { FRAMES, LENGTH, LEAST_GAP, VERTEX, FRAGMENT, wait, tearAt } from './glitch.js';
+import { FRAMES, LENGTH, VERTEX, FRAGMENT, mayDrop, wait, tearAt } from './glitch.js';
 
 const hero = document.querySelector('.hero');
 const holder = document.querySelector('.portrait');
@@ -24,7 +24,7 @@ const tear = (element) => play(element, [1, 2, 3].map((n) => ({ filter: `url(#te
 
 function dropout() {
   const now = performance.now();
-  if (now - began < LEAST_GAP) return;
+  if (!mayDrop(now, began)) return;
   began = now;
   seed = Math.floor(Math.random() * 900) + 1;
   if (inView.has(hero)) {
@@ -48,6 +48,7 @@ function tick(now) {
   last = now;
   hand.pull *= Math.exp(-past / 140);
   draw(now / 1000, tearAt(now - began), hand);
+  holder.classList.add('live'); // only a drawn canvas may replace the image
 }
 
 // Start and stop everything in one place.
@@ -57,7 +58,7 @@ function update() {
   if (!live) clearTimeout(timer);
   running = live;
   cancelAnimationFrame(frame);
-  holder.classList.toggle('live', live && Boolean(draw));
+  if (!live || !draw) holder.classList.remove('live');
   if (live && draw && inView.has(hero)) frame = requestAnimationFrame(tick);
   button.hidden = calm.matches;
 }
@@ -86,22 +87,27 @@ function canvasFor(image) {
   gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, image);
   const at = Object.fromEntries(['time', 'tear', 'seed', 'hand'].map((key) => [key, gl.getUniformLocation(program, key)]));
 
-  const fit = () => {
-    const box = holder.getBoundingClientRect();
-    canvas.width = canvas.height = Math.min(1254, Math.round(Math.max(box.width, box.height) * devicePixelRatio));
-    gl.viewport(0, 0, canvas.width, canvas.height);
-  };
-  fit();
-  new ResizeObserver(fit).observe(holder);
-  canvas.addEventListener('webglcontextlost', () => { draw = null; canvas.remove(); update(); });
-  holder.prepend(canvas);
-  return (time, { index, tear }, { x, y, pull }) => {
+  let latest = null;
+  const paint = (time, { index, tear }, { x, y, pull }) => {
     gl.uniform1f(at.time, time);
     gl.uniform1f(at.tear, tear);
     gl.uniform1f(at.seed, seed + index * 31);
     gl.uniform3f(at.hand, x, y, pull);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
+  const fit = () => {
+    const box = holder.getBoundingClientRect();
+    const size = Math.min(1254, Math.round(Math.max(box.width, box.height) * devicePixelRatio));
+    if (size === canvas.width) return;
+    canvas.width = canvas.height = size;
+    gl.viewport(0, 0, size, size);
+    if (latest) paint(...latest); // a new size empties the canvas, so fill it before it is shown
+  };
+  fit();
+  new ResizeObserver(fit).observe(holder);
+  canvas.addEventListener('webglcontextlost', () => { draw = null; canvas.remove(); update(); });
+  holder.prepend(canvas);
+  return (...state) => { latest = state; paint(...state); };
 }
 
 const observer = new IntersectionObserver((entries) => {
