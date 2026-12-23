@@ -1,4 +1,4 @@
-// Tiny route solver for the terrain in the page header.
+// Tiny route solver for the terrain on the page.
 // It follows the cost rules documented in swiftpath-opensource:
 //   0-45°   floor       walk at 7 yd/s
 //   45-50°  steep       normal downhill, 50x cost uphill
@@ -87,6 +87,7 @@ export function createNavmesh({ verts, polys, kinds, drops }) {
     return null;
   }
 
+  // The fastest route, plus every polygon the search reached and after how many seconds of travel.
   function solve(start, goal) {
     if (!start || !goal || start.kind === BLOCKED || goal.kind === BLOCKED) return null;
     const S = nodes.length, G = S + 1;
@@ -94,6 +95,7 @@ export function createNavmesh({ verts, polys, kinds, drops }) {
     const prev = new Int32Array(S + 2).fill(-1);
     const via = new Int32Array(S + 2).fill(-1);
     const done = new Uint8Array(S + 2);
+    const searched = new Map();
     const at = (n) => (n === S ? start.at : n === G ? goal.at : nodes[n].at);
     cost[S] = 0;
 
@@ -107,6 +109,7 @@ export function createNavmesh({ verts, polys, kinds, drops }) {
         if (cost[n] + seconds < cost[m]) { cost[m] = cost[n] + seconds; prev[m] = n; via[m] = p; }
       };
       for (const p of n === S ? [start.poly] : nodes[n].polys) {
+        if (!searched.has(p)) searched.set(p, cost[n]);
         if (p === goal.poly) relax(G, stepSeconds(kinds[p], at(n), goal.at), p);
         for (const m of polyEdges[p]) if (m !== n && !done[m]) relax(m, stepSeconds(kinds[p], at(n), at(m)), p);
       }
@@ -133,7 +136,7 @@ export function createNavmesh({ verts, polys, kinds, drops }) {
     for (const { kind, points } of legs) {
       if (kind === 'walk') for (let i = 1; i < points.length; i++) yards += Math.hypot(...points[i].map((c, k) => c - points[i - 1][k]));
     }
-    return { legs, yards, seconds: cost[G], drops: legs.filter((l) => l.kind === 'drop').length, polys: chain.map((n) => via[n]).filter((p) => p >= 0) };
+    return { legs, yards, seconds: cost[G], drops: legs.filter((l) => l.kind === 'drop').length, polys: chain.map((n) => via[n]).filter((p) => p >= 0), searched };
 
     function pull(ids) {
       const first = at(ids[0]), last = at(ids[ids.length - 1]);

@@ -151,6 +151,52 @@ const shape = order.map((i) => {
   const low = kinds[i] === WATER ? 0.5 : light;
   return `<path fill="${tone(kinds[i], low)}" d="M${polys[i].map((k) => project(verts[k]).map(Math.round).join(' ')).join('L')}Z"/>`;
 }).join('');
+// Ink: hatching on the darker faces, in three densities. Faces that something else covers stay clean.
+const screens = polys.map((loop) => loop.map((k) => project(verts[k])));
+const inside = (ring, x, y) => ring.reduce((odd, [ax, ay], i) => { const [bx, by] = ring[(i + 1) % ring.length]; return (ay > y) !== (by > y) && x < ax + ((y - ay) * (bx - ax)) / (by - ay) ? !odd : odd; }, false);
+const topAt = (x, y) => { for (let n = order.length - 1; n >= 0; n--) if (inside(screens[order[n]], x, y)) return order[n]; return -1; };
+const hatch = [[], [], []];
+faces.forEach(({ n }, i) => {
+  if (kinds[i] === BLOCKED || kinds[i] === WATER) return;
+  const light = clamp((n[0] * SUN[0] + n[1] * SUN[1] + n[2] * SUN[2] - 0.1) / 0.88);
+  const level = light > 0.74 ? -1 : light > 0.6 ? 0 : light > 0.44 ? 1 : 2;
+  const ring = screens[i], c = ring.reduce((s, p) => [s[0] + p[0] / ring.length, s[1] + p[1] / ring.length], [0, 0]);
+  if (level < 0 || ring.some((p) => topAt(p[0] * 0.8 + c[0] * 0.2, p[1] * 0.8 + c[1] * 0.2) !== i)) return;
+  hatch[level].push(`M${ring.map((p) => p.map(Math.round).join(' ')).join('L')}Z`);
+});
+const ink = hatch.map((paths, k) => `<path fill="url(#ink-${k + 1})" d="${paths.join('')}"/>`).join('');
+
+// Echo: the outline of the whole terrain, traced on a grid and simplified.
+const STEP = 2, filled = (gx, gy) => topAt(gx * STEP + 0.5, gy * STEP + 0.5) >= 0;
+const outline = [];
+{
+  let gx = 0, gy = 170;
+  while (!filled(gx, gy)) gx++;
+  const first = [gx, gy];
+  let dir = 0;
+  const moves = [[0, -1], [1, 0], [0, 1], [-1, 0]];
+  // Walk along the cell corners with the terrain on the right hand side.
+  const cell = (x, y, d) => [[x, y - 1], [x, y], [x - 1, y], [x - 1, y - 1]][d];
+  do {
+    outline.push([gx * STEP, gy * STEP]);
+    for (const turn of [1, 0, 3, 2]) {
+      const d = (dir + turn) % 4, right = cell(gx, gy, d), left = cell(gx, gy, (d + 3) % 4);
+      if (filled(...right) && !filled(...left)) { dir = d; break; }
+    }
+    gx += moves[dir][0]; gy += moves[dir][1];
+  } while (gx !== first[0] || gy !== first[1]);
+}
+const simplify = (line, eps) => {
+  if (line.length < 3) return line;
+  const [ax, ay] = line[0], [bx, by] = line[line.length - 1], len = Math.hypot(bx - ax, by - ay);
+  let far = 0, at = 0;
+  line.forEach(([x, y], i) => { const d = len ? Math.abs((bx - ax) * (ay - y) - (ax - x) * (by - ay)) / len : Math.hypot(x - ax, y - ay); if (d > far) { far = d; at = i; } });
+  return far <= eps ? [line[0], line[line.length - 1]] : [...simplify(line.slice(0, at + 1), eps).slice(0, -1), ...simplify(line.slice(at), eps)];
+};
+const half = outline.length >> 1;
+const ring = [...simplify(outline.slice(0, half + 1), 2.8), ...simplify(outline.slice(half), 2.8).slice(1)];
+const echo = `<path id="edge" d="M${ring.map((p) => p.join(' ')).join('L')}Z"/>${[[-9, -6], [-21, -13], [-37, -21]].map(([x, y]) => `<use href="#edge" x="${x}" y="${y}"/>`).join('')}`;
+
 const mesh = createNavmesh(terrain);
 const route = mesh.solve(mesh.locate(...start), mesh.locate(...goals[0]));
 const back = mesh.solve(mesh.locate(...goals[0]), mesh.locate(...start));
@@ -163,5 +209,5 @@ const page = new URL('index.html', root);
 if (existsSync(page)) {
   const html = readFileSync(page, 'utf8');
   const put = (text, name, body) => text.replace(new RegExp(`(<!--${name}-->)[\\s\\S]*?(<!--/${name}-->)`), `$1${body}$2`);
-  writeFileSync(page, put(put(html, 'mesh', shape), 'route', routeMarkup(route)));
+  writeFileSync(page, [['mesh', shape], ['ink', ink], ['echo', echo], ['route', routeMarkup(route)]].reduce((text, [name, body]) => put(text, name, body), html));
 }
