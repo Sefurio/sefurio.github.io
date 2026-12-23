@@ -54,3 +54,12 @@ test('the 404 page links only to files and pages that exist', () => {
   const lost = readFileSync(new URL('404.html', root), 'utf8');
   for (const [, path] of lost.matchAll(/href="\/([^"]*)"/g)) assert.ok(existsSync(new URL(path || 'index.html', root)), path);
 });
+
+test('the preview images carry nothing but their origin note', () => {
+  for (const file of ['assets/og.jpg', 'assets/og-de.jpg']) {
+    const data = readFileSync(new URL(file, root));
+    for (let at = 2; data[at + 1] !== 0xda; at += 2 + data.readUInt16BE(at + 2)) {
+      assert.ok(data[at + 1] < 0xe1 || data[at + 1] > 0xef, `${file} has an extra block`);
+    }
+  }
+});

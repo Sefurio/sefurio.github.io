@@ -27,7 +27,7 @@ body { margin: 0; color: var(--text); font: 400 1.0625rem/1.6 var(--sans); font-
 ::selection { background: var(--route); color: var(--ground); }
 :focus-visible { outline: 3px solid var(--route); outline-offset: 4px; border-radius: 2px; }
 
-h1, h2, h3, h4, p, dl, dd, ul, figure { margin: 0; padding: 0; }
+h1, h2, h3, h4, p, ul, figure { margin: 0; padding: 0; }
 h1, h2, h3 { text-wrap: balance; font-weight: 700; }
 h1 { font-size: clamp(4.5rem, 9vw, 6rem); line-height: .9; letter-spacing: -.035em; }
 h2 { font-size: clamp(2rem, 3.4vw, 2.75rem); line-height: 1.08; letter-spacing: -.022em; }
@@ -43,15 +43,13 @@ a:hover { color: var(--route); }
 section.wrap { padding-top: var(--gap); scroll-margin-top: -2rem; }
 .split { display: grid; gap: 1.5rem var(--col); }
 .prose { max-width: 40rem; }
-.prose p + p { margin-top: 1rem; }
-.meta { color: var(--soft); }
-.meta { margin-top: 1.25rem; max-width: 24rem; font-size: .9375rem; line-height: 1.5; }
+.meta { margin-top: 1.25rem; color: var(--soft); max-width: 24rem; font-size: .9375rem; line-height: 1.5; }
 
 .skip { position: absolute; left: 1rem; top: -4rem; padding: .6rem 1rem; background: var(--route); color: var(--ground); z-index: 2; }
 .skip:focus { top: 1rem; }
 .skip:hover { color: var(--ground); }
 
-.top { padding-top: 1.75rem; }
+.top { position: absolute; inset: 0 0 auto; z-index: 1; padding-top: 1.75rem; }
 .top nav { display: flex; gap: clamp(1.25rem, 3vw, 2.25rem); flex-wrap: wrap; }
 .top a { text-decoration-color: transparent; padding-block: .35rem; }
 .top a:hover { text-decoration-color: currentColor; }
@@ -59,7 +57,6 @@ section.wrap { padding-top: var(--gap); scroll-margin-top: -2rem; }
 .top .lang:hover { color: var(--route); }
 
 /* Header: portrait with the name in front of it */
-.top { position: absolute; inset: 0 0 auto; z-index: 1; }
 .hero { position: relative; display: grid; align-items: center; min-height: clamp(38rem, 58vw, 54rem); overflow: clip; }
 .portrait { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: 1; }
 .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(to right, transparent, #000 30%) intersect, linear-gradient(to top, transparent, #000 24%); mask: linear-gradient(to right, transparent, #000 30%) intersect, linear-gradient(to top, transparent, #000 24%); }
@@ -201,7 +198,7 @@ footer.wrap { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(2.5rem, 5
   .top nav { gap: 0 .8rem; font-size: .9375rem; }
   .hero { padding-block: 0; }
   .role, .lead { max-width: 27rem; }
-  .hero { display: block; min-height: 0; }
+  .hero { display: block; }
   .portrait { position: relative; margin-top: 4rem; width: 100%; height: min(100vw, 32rem); aspect-ratio: auto; }
   .portrait img { object-position: 50% 20%; -webkit-mask: linear-gradient(to bottom, transparent, #000 12% 58%, transparent 96%); mask: linear-gradient(to bottom, transparent, #000 12% 58%, transparent 96%); }
   .hero-text { margin-top: -5.5rem; }
@@ -214,26 +211,33 @@ footer.wrap { margin-top: clamp(3rem, 6vw, 5rem); padding-block: clamp(2.5rem, 5
 @media (min-width: 62rem) {
   .split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
   .terrain { margin-right: calc(-1 * clamp(0rem, (100vw - 80rem) / 2, 5rem)); }
-  /* First column ends where the page grid does, so Problem lines up with the text above. */
-  .fix { grid-template-columns: calc((100% + 2 * var(--pad) - var(--col)) / 3 - var(--pad)) minmax(0, 1fr) minmax(0, 1fr); }
-  /* The toggle sits in the empty foot of the first column, the code opens below the row. */
-  .fix details { margin-top: -3.75rem; }
-  .fix pre { margin-top: 1.25rem; }
   .way { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 2.75rem; }
   .way li { padding: 2.25rem var(--col) 0 0; }
   .way li::before { left: .5rem; right: -.5rem; top: calc(var(--dot) / 2 - 2px); bottom: auto; width: auto; height: 4px; }
   .way li::after { top: 0; }
 }
 
-/* The wide diagram only where its text stays at 13px or more. */
+/* Problem and fix side by side once their pictures keep readable text. */
+@media (min-width: 48rem) and (max-width: 77.99rem) {
+  .fix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fix header { grid-column: 1 / -1; }
+}
+
+/* The wide layouts only where the text in the pictures stays at 13px or more. */
 @media (min-width: 78rem) {
+  /* First column ends where the page grid does, so Problem lines up with the text above. */
+  .fix { grid-template-columns: calc((100% + 2 * var(--pad) - var(--col)) / 3 - var(--pad)) minmax(0, 1fr) minmax(0, 1fr); }
+  /* The toggle sits in the empty foot of the first column, the code opens below the row. */
+  .fix details { margin-top: -3.75rem; }
+  .fix pre { margin-top: 1.25rem; }
   .arch .wide { display: block; }
   .arch .tall { display: none; }
 }
 
 @media (max-width: 22.5rem) {
   .portrait { margin-top: 5.5rem; }
-  .arch { margin-inline: -1rem; }
+  .arch, .fixes { margin-inline: -1rem; }
+  .fix { --pad: 1rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {

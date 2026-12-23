@@ -22,7 +22,7 @@ const TEXT = {
     label: 'A 3D navigation mesh of a small island with a route on it.',
   },
   de: {
-    there: 'Hin', back: 'Zurück', none: 'Mit diesen Regeln führt kein Weg dorthin.', steep: 'Zu steil zum Stehen. Eine andere Stelle geht.',
+    there: 'Hin', back: 'Zurück', none: 'Mit diesen Regeln führt kein Weg dorthin.', steep: 'Zu steil zum Stehen. Bitte eine andere Stelle wählen.',
     drops: (n) => ['', ', plus ein Sprung', ', plus zwei Sprünge'][n] ?? `, plus ${n} Sprünge`,
     searched: (n) => `${n} Polygone durchsucht.`,
     label: 'Ein 3D-Navigationsnetz einer kleinen Insel mit einer Route darauf.',
