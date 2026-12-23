@@ -118,14 +118,12 @@ const GERMAN = [
     <ul>
       <li><a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">A startup bug in the provider plugin after a fresh install</a> was fixed in v0.13.8.</li>
       <li><a href="https://github.com/rlaope/oh-my-hermes/issues/4078">Skill groups that saved no prompt space</a> were addressed by the maintainer in <a href="https://github.com/rlaope/oh-my-hermes/pull/4095">#4095</a>.</li>
-      <li>I proposed <a href="https://github.com/rlaope/oh-my-hermes/issues/4079">an iPhone view and a macOS tool bridge</a>, but building them is not planned for now.</li>
     </ul>
   </div>`, `<div class="split also">
     <h3>Außerdem gemeldet</h3>
     <ul>
       <li><a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">Ein Startfehler im Provider-Plugin nach frischer Installation</a> wurde in v0.13.8 behoben.</li>
       <li><a href="https://github.com/rlaope/oh-my-hermes/issues/4078">Skill-Gruppen, die keinen Platz im Prompt sparten</a>, hat der Maintainer in <a href="https://github.com/rlaope/oh-my-hermes/pull/4095">#4095</a> angepasst.</li>
-      <li>Ich habe <a href="https://github.com/rlaope/oh-my-hermes/issues/4079">eine iPhone-Ansicht und eine Tool-Bridge für macOS</a> vorgeschlagen, aber ihre Umsetzung ist vorerst nicht geplant.</li>
     </ul>
   </div>`],
   ['>In progress: Kraftkern<', '>In Arbeit: Kraftkern<'],
