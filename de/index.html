@@ -41,8 +41,7 @@
 
 <header class="top wrap">
   <nav aria-label="Abschnitte">
-    <a href="#how-i-work">So arbeite ich</a>
-    <a href="#swiftpath">Swiftpath</a>
+    <a href="#projects">Projekte</a>
     <a href="#contributions">Beiträge</a>
     <a class="lang" href="../?en" lang="en" hreflang="en">English</a>
   </nav>
@@ -58,21 +57,14 @@
     <h1 id="name">Sefu</h1>
     <p class="role">AI Engineering in der Programmiersprache, die gebraucht wird.</p>
     <p class="lead">Ich baue Tools mit KI-Agenten und behebe Bugs in Open-Source-Projekten, die ich täglich nutze.</p>
-    <p class="actions"><a class="button" href="https://github.com/Sefurio">Sefurio auf GitHub</a> <a href="#swiftpath">Zu den Projekten</a></p>
+    <p class="actions"><a class="button" href="https://github.com/Sefurio">Sefurio auf GitHub</a> <a href="#projects">Zu den Projekten</a></p>
     <p class="who">@Sefurio, Deutschland (MEZ/MESZ) <button id="motion" type="button" data-play="Animation starten" hidden>Animation anhalten</button></p>
   </div>
 </section>
 
-<section id="how-i-work" class="wrap" aria-labelledby="h-how">
-  <h2 id="h-how">So arbeite ich</h2>
-  <ol class="way">
-    <li><i class="spot" aria-hidden="true"></i><div class="say"><h3>Erst reproduzieren</h3><p>Vor jedem Fix stehen die genauen Repro-Schritte und die Zeile fest, die den Bug auslöst.</p><p><a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">Repro-Schritte in #272</a></p></div></li>
-    <li><i class="spot" aria-hidden="true"></i><div class="say"><h3>Positive und negative Tests</h3><p>Ein Test zeigt, dass der Fix greift, und ein zweiter, dass unbetroffene Fälle unverändert bleiben.</p><p><a href="https://github.com/rlaope/oh-my-hermes/pull/4081/files">Beide Testarten in #4081</a></p></div></li>
-    <li><i class="spot" aria-hidden="true"></i><div class="say"><h3>Separates Review</h3><p>Vor jedem Pull Request bekommt der Diff ein separates Review, und im Pull Request steht, was nicht getestet wurde.</p><p><a href="https://github.com/rlaope/oh-my-hermes/pull/4082">Was in #4082 ungetestet blieb</a></p></div></li>
-  </ol>
-</section>
-
-<section id="swiftpath" class="wrap" aria-labelledby="h-swiftpath">
+<!-- The first project has the stage. A new one goes on top, and the old one becomes a short entry below. -->
+<section id="projects" class="wrap" aria-label="Projekte">
+<article id="swiftpath" class="project first" aria-labelledby="h-swiftpath">
   <div class="split scene">
     <div class="intro">
       <h2 id="h-swiftpath">Swiftpath</h2>
@@ -122,6 +114,14 @@
   </figure>
 
   <p class="checked">Verglichen mit live im Spiel aufgezeichneten Traces (1,0 heißt gleich lang) liegt das Längenverhältnis im Median bei <b>1,012</b> in Durotar und <b>1,080</b> über fünf weitere Gebiete. <a href="https://github.com/Sefurio/swiftpath-opensource/blob/main/docs/NAVMESH_STATUS.md">Messwerte und ungeprüfte Gebiete</a></p>
+</article>
+
+<article class="project" aria-labelledby="h-kraftkern">
+  <div class="split">
+    <h2 id="h-kraftkern">In Arbeit: Kraftkern</h2>
+    <p class="prose">Kraftkern ist eine Offline-first-App fürs Krafttraining mit Rust-Kern, Flutter-UI und einer 3D-Ansicht der trainierten Muskeln. Der Code ist privat.</p>
+  </div>
+</article>
 </section>
 
 <section id="contributions" class="wrap" aria-labelledby="h-contrib">
@@ -177,13 +177,6 @@
       <li><a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">Ein Startfehler im Provider-Plugin nach frischer Installation</a> wurde in v0.13.8 behoben.</li>
       <li><a href="https://github.com/rlaope/oh-my-hermes/issues/4078">Skill-Gruppen, die keinen Platz im Prompt sparten</a>, hat der Maintainer in <a href="https://github.com/rlaope/oh-my-hermes/pull/4095">#4095</a> angepasst.</li>
     </ul>
-  </div>
-</section>
-
-<section class="wrap building" aria-labelledby="h-building">
-  <div class="split">
-    <h2 id="h-building">In Arbeit: Kraftkern</h2>
-    <p class="prose">Kraftkern ist eine Offline-first-App fürs Krafttraining mit Rust-Kern, Flutter-UI und einer 3D-Ansicht der trainierten Muskeln. Der Code ist privat.</p>
   </div>
 </section>
 

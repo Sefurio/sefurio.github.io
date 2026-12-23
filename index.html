@@ -57,8 +57,7 @@
 
 <header class="top wrap">
   <nav aria-label="Sections">
-    <a href="#how-i-work">How I work</a>
-    <a href="#swiftpath">Swiftpath</a>
+    <a href="#projects">Projects</a>
     <a href="#contributions">Contributions</a>
     <a class="lang" href="de/" lang="de" hreflang="de">Deutsch</a>
   </nav>
@@ -74,21 +73,14 @@
     <h1 id="name">Sefu</h1>
     <p class="role">AI engineering in whatever programming language fits the job.</p>
     <p class="lead">I build tools with AI agents and fix bugs in the open-source projects I use daily.</p>
-    <p class="actions"><a class="button" href="https://github.com/Sefurio">Sefurio on GitHub</a> <a href="#swiftpath">See the work</a></p>
+    <p class="actions"><a class="button" href="https://github.com/Sefurio">Sefurio on GitHub</a> <a href="#projects">See the work</a></p>
     <p class="who">@Sefurio, Germany (CET/CEST) <button id="motion" type="button" data-play="Play animation" hidden>Pause animation</button></p>
   </div>
 </section>
 
-<section id="how-i-work" class="wrap" aria-labelledby="h-how">
-  <h2 id="h-how">How I work</h2>
-  <ol class="way">
-    <li><i class="spot" aria-hidden="true"></i><div class="say"><h3>Repro first</h3><p>Before writing a fix, I pin down exact repro steps and the line that causes the bug.</p><p><a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">Repro steps in #272</a></p></div></li>
-    <li><i class="spot" aria-hidden="true"></i><div class="say"><h3>Positive and negative tests</h3><p>One test shows the fix works, and another shows untouched cases still behave the same.</p><p><a href="https://github.com/rlaope/oh-my-hermes/pull/4081/files">Both test types in #4081</a></p></div></li>
-    <li><i class="spot" aria-hidden="true"></i><div class="say"><h3>Separate review</h3><p>Every diff gets a separate review before I open a pull request, and the description states what was not tested.</p><p><a href="https://github.com/rlaope/oh-my-hermes/pull/4082">What #4082 left untested</a></p></div></li>
-  </ol>
-</section>
-
-<section id="swiftpath" class="wrap" aria-labelledby="h-swiftpath">
+<!-- The first project has the stage. A new one goes on top, and the old one becomes a short entry below. -->
+<section id="projects" class="wrap" aria-label="Projects">
+<article id="swiftpath" class="project first" aria-labelledby="h-swiftpath">
   <div class="split scene">
     <div class="intro">
       <h2 id="h-swiftpath">Swiftpath</h2>
@@ -138,6 +130,14 @@
   </figure>
 
   <p class="checked">Compared against live in-game walk traces, where 1.0 means the same length, navmesh paths have a median length ratio of <b>1.012</b> in Durotar and <b>1.080</b> across five more areas. <a href="https://github.com/Sefurio/swiftpath-opensource/blob/main/docs/NAVMESH_STATUS.md">Measurements and unvalidated areas</a></p>
+</article>
+
+<article class="project" aria-labelledby="h-kraftkern">
+  <div class="split">
+    <h2 id="h-kraftkern">In progress: Kraftkern</h2>
+    <p class="prose">Kraftkern is an offline-first strength-training app with a Rust core, a Flutter UI and a 3D view of the muscles being trained. The code is private.</p>
+  </div>
+</article>
 </section>
 
 <section id="contributions" class="wrap" aria-labelledby="h-contrib">
@@ -193,13 +193,6 @@
       <li><a href="https://github.com/rhgo1749/hermes-antigravity-acp/issues/272">A startup bug in the provider plugin after a fresh install</a> was fixed in v0.13.8.</li>
       <li><a href="https://github.com/rlaope/oh-my-hermes/issues/4078">Skill groups that saved no prompt space</a> were addressed by the maintainer in <a href="https://github.com/rlaope/oh-my-hermes/pull/4095">#4095</a>.</li>
     </ul>
-  </div>
-</section>
-
-<section class="wrap building" aria-labelledby="h-building">
-  <div class="split">
-    <h2 id="h-building">In progress: Kraftkern</h2>
-    <p class="prose">Kraftkern is an offline-first strength-training app with a Rust core, a Flutter UI and a 3D view of the muscles being trained. The code is private.</p>
   </div>
 </section>
 

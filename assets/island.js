@@ -156,7 +156,7 @@ export function createIsland(canvas) {
 
   function route({ line, arrow, unroll, exit, zoom }, trip, pin) {
     // Unrolled, the route becomes its own height profile: distance to the right, height upwards.
-    const left = wide * (wide > 900 ? 0.42 : 0.1), right = wide * (wide > 900 ? 0.94 : 0.9), base = high * (wide > 900 ? 0.68 : 0.62), up = Math.min(high * 0.011, wide * 0.0085);
+    const left = wide * (wide > 900 ? 0.42 : 0.15), right = wide * (wide > 900 ? 0.94 : 0.9), base = high * (wide > 900 ? 0.68 : 0.62), up = Math.min(high * 0.011, wide * 0.0085);
     const place = ({ at, far }) => { const a = view.at(at); return unroll ? [mix(a[0], mix(left, right, far / trip.far), unroll), mix(a[1], base - at[2] * up, unroll)] : a; };
     if (unroll > 0) {
       const x = left - wide * 0.035, y = base - 34 * up - 62, w = right - left + wide * 0.07, h = base + 66 - y;
