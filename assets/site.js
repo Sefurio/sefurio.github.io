@@ -57,3 +57,9 @@ bar.hidden = false;
 document.getElementById('hint').hidden = false;
 svg.classList.add('live');
 show();
+// Draw the route again once the terrain comes into view.
+new IntersectionObserver(([entry], observer) => {
+  if (!entry.isIntersecting) return;
+  observer.disconnect();
+  show();
+}, { threshold: 0.5 }).observe(svg);

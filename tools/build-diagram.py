@@ -2,6 +2,8 @@
 
 Run after build-mesh.mjs: python3 tools/build-diagram.py
 """
+import math
+import random
 import re
 from pathlib import Path
 
@@ -135,5 +137,40 @@ put("plugin-fix", pic("The plugin leads to the cloud with the full toolset.", pl
 profile = node(1, 64, 118, ["Clean up", "work profile"]) + node(207, 28, 132, ["Work"]) + node(207, 100, 132, ["Personal"])
 put("profile-problem", pic("Cleaning up the work profile leads to the personal profile.", profile + go(119, 64, 207, 100)))
 put("profile-fix", pic("The command stops before it reaches either profile.", profile + go(119, 64, 160, 64) + '<path class="stop" d="M174 40V88"/>'))
+
+
+# ---- Header: construction lines that carry the portrait's background on to the left ----
+
+
+def sketch():
+    rnd, out, cx, cy = random.Random(7), "", 640, 345
+
+    def at(angle, r):
+        return f"{cx + r * math.cos(angle):.0f} {cy + r * math.sin(angle):.0f}"
+
+    # The name and the intro sit here, in the portrait's own coordinates. No line crosses them.
+    def clear(angle, r, step):
+        spots = ((cx + (r + step * k / 8) * math.cos(angle), cy + (r + step * k / 8) * math.sin(angle)) for k in range(9))
+        return all(x > -120 or not 290 < y < 940 for x, y in spots)
+
+    for i in range(26):
+        angle = math.radians(118 + i * 5.2 + rnd.uniform(-1.6, 1.6))
+        r = rnd.uniform(560, 760)
+        while r < 1500:
+            step = rnd.uniform(60, 330)
+            fade = rnd.uniform(.12, .5)
+            if clear(angle, r, step):
+                out += f'<path opacity="{fade:.2f}" d="M{at(angle, r)}L{at(angle, r + step)}"/>'
+            r += step + rnd.uniform(90, 420)
+    for r, a, b, o in ((700, 128, 176, .4), (712, 150, 232, .22), (905, 187, 238, .3), (905, 140, 157, .3), (1110, 205, 226, .3), (1330, 197, 216, .3)):
+        a, b = math.radians(a), math.radians(b)
+        out += f'<path opacity="{o}" d="M{at(a, r)}A{r} {r} 0 0 1 {at(b, r)}"/>'
+    for _ in range(9):
+        angle, r, w = math.radians(rnd.choice((rnd.uniform(120, 150), rnd.uniform(196, 236)))), rnd.uniform(640, 1300), rnd.uniform(.006, .016)
+        out += f'<path class="solid" opacity="{rnd.uniform(.35, .8):.2f}" d="M{at(angle, r)}L{at(angle + w, r + 12)}L{at(angle + w * .8, r + 58)}L{at(angle, r + 40)}Z"/>'
+    return out
+
+
+put("lines", sketch())
 
 PAGE.write_text(html)

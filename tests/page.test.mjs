@@ -40,3 +40,12 @@ test('browser bar and favicon use the page ground', () => {
   assert.ok(html.includes(`name="theme-color" content="${ground}"`));
   assert.ok(favicon.includes(`<rect width="32" height="32" rx="5" fill="${ground}"/>`));
 });
+
+test('the portrait carries no hidden metadata', () => {
+  for (const file of ['assets/sefu.webp', 'assets/sefu-800.webp']) {
+    const data = readFileSync(new URL(file, root));
+    for (let at = 12; at < data.length; at += 8 + data.readUInt32LE(at + 4) + (data.readUInt32LE(at + 4) % 2)) {
+      assert.ok(!['EXIF', 'XMP ', 'ICCP'].includes(data.toString('latin1', at, at + 4)), file);
+    }
+  }
+});

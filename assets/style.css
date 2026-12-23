@@ -2,19 +2,19 @@
 @font-face { font-family: "Overpass Mono"; src: url("fonts/overpass-mono-latin.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
 
 :root {
-  --ground: #101112;
-  --panel: #1b1c1e;
-  --line: #35373a;
-  --edge: #7f8287;
-  --text: #f5f4f0;
-  --soft: #b9b9b5;
-  --route: #ff5a2a;
-  --wire: #a3a5a8;
-  --floor: #c7c5c0;
-  --steep: #d4a953;
-  --slide: #632f22;
-  --blocked: #070708;
-  --water: #32689b;
+  --ground: #080406;
+  --panel: #160e11;
+  --line: #38262c;
+  --edge: #8f767e;
+  --text: #f8f2f1;
+  --soft: #c8b8ba;
+  --route: #ff3038;
+  --wire: #ad999e;
+  --floor: #c9bebd;
+  --steep: #c78a5d;
+  --slide: #570d14;
+  --blocked: #040203;
+  --water: #523c8a;
   --col: clamp(2rem, 5vw, 5rem);
   --gap: clamp(5rem, 9vw, 8rem);
   --sans: "Overpass", system-ui, sans-serif;
@@ -45,7 +45,7 @@ section.wrap { padding-top: var(--gap); scroll-margin-top: -2rem; }
 .prose { max-width: 40rem; }
 .prose p + p { margin-top: 1rem; }
 .meta { color: var(--soft); }
-.meta { margin-top: .75rem; max-width: 20rem; }
+.meta { margin-top: 1.25rem; max-width: 24rem; font-size: .9375rem; line-height: 1.5; }
 
 .skip { position: absolute; left: 1rem; top: -4rem; padding: .6rem 1rem; background: var(--route); color: var(--ground); z-index: 2; }
 .skip:focus { top: 1rem; }
@@ -56,10 +56,16 @@ section.wrap { padding-top: var(--gap); scroll-margin-top: -2rem; }
 .top a { text-decoration-color: transparent; padding-block: .35rem; }
 .top a:hover { text-decoration-color: currentColor; }
 
-/* Header: name and terrain */
-.hero.wrap { padding-top: clamp(2.5rem, 5vw, 4rem); row-gap: 2.5rem; }
+/* Header: portrait with the name in front of it */
+.top { position: absolute; inset: 0 0 auto; z-index: 1; }
+.hero { position: relative; display: grid; align-items: center; min-height: clamp(38rem, 58vw, 54rem); overflow: clip; }
+.portrait { position: absolute; top: 0; right: 0; height: 100%; aspect-ratio: 1; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; -webkit-mask: linear-gradient(to right, transparent, #000 30%) intersect, linear-gradient(to top, transparent, #000 24%); mask: linear-gradient(to right, transparent, #000 30%) intersect, linear-gradient(to top, transparent, #000 24%); }
+.portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; fill: none; stroke: var(--route); stroke-width: 1.6; }
+.portrait .solid { fill: var(--route); stroke: none; }
+.hero-text { position: relative; }
 .who { margin-top: 1.1rem; font-size: 1.125rem; color: var(--soft); }
-.lead { margin-top: 1.5rem; font-size: clamp(1.1875rem, 1.6vw, 1.375rem); line-height: 1.45; max-width: 27rem; }
+.lead { margin-top: 1.5rem; font-size: clamp(1.1875rem, 1.6vw, 1.375rem); line-height: 1.45; max-width: 27rem; text-wrap: balance; }
 .button, .terrain button { display: inline-block; font: 700 1rem/1 var(--sans); padding: .95rem 1.25rem .8rem; border-radius: 4px; cursor: pointer; text-decoration: none; transition: background-color .15s, color .15s, border-color .15s; }
 .button { margin-top: 1.9rem; background: var(--route); color: var(--ground); border: 2px solid var(--route); }
 .button:hover { background: var(--text); border-color: var(--text); color: var(--ground); }
@@ -95,7 +101,8 @@ figcaption p { max-width: 38rem; }
 .k-block { background: var(--blocked); border: 1px solid var(--edge); }
 
 /* Swiftpath */
-.links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+.intro p:not([class]) { margin-top: 1.25rem; }
+.links { margin-top: 1.25rem; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
 .arch { margin-top: clamp(2.5rem, 5vw, 4rem); }
 .arch > svg { display: block; width: 100%; height: auto; }
 .arch .wide { display: none; }
@@ -157,7 +164,21 @@ td:last-child, th:last-child { padding-right: 0; }
 footer.wrap { margin-top: var(--gap); padding-block: 2rem 3rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: .5rem 3rem; justify-content: space-between; color: var(--soft); }
 footer a { color: var(--text); }
 
+/* Tablets: the portrait shrinks so the face stays clear of the text. */
+@media (max-width: 62rem) {
+  .hero { min-height: 0; padding-block: 7rem 2rem; }
+  .portrait { height: 62vw; }
+  .portrait svg { display: none; }
+  .lead { max-width: 44vw; }
+}
+
 @media (max-width: 46rem) {
+  .hero { padding-block: 0; }
+  .lead { max-width: 27rem; }
+  .hero { display: block; min-height: 0; }
+  .portrait { position: relative; margin-top: 4rem; width: 100%; height: min(100vw, 32rem); aspect-ratio: auto; }
+  .portrait img { object-position: 50% 20%; -webkit-mask: linear-gradient(to bottom, transparent, #000 12% 58%, transparent 96%); mask: linear-gradient(to bottom, transparent, #000 12% 58%, transparent 96%); }
+  .hero-text { margin-top: -5.5rem; }
   #terrain { --route-w: 9; --case-w: 18; --dot-r: 15px; --drop: .1 19; }
   .terrain { margin-inline: -1rem; }
   .terrain-bar, figcaption { margin-inline: 1rem; }
@@ -170,7 +191,6 @@ footer a { color: var(--text); }
 
 @media (min-width: 62rem) {
   .split { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
-  .hero-text { padding-top: 3rem; }
   .terrain { margin-right: calc(-1 * clamp(0rem, (100vw - 80rem) / 2, 5rem)); }
   /* First column ends where the page grid does, so Problem lines up with the text above. */
   .fix { grid-template-columns: calc((100% + 2 * var(--pad) - var(--col)) / 3 - var(--pad)) minmax(0, 1fr) minmax(0, 1fr); }
